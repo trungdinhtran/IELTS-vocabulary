@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f9">
+<script>try{var s=(JSON.parse(localStorage.getItem("ielts-reading-vocab-v1")||"{}").settings)||{},m=s.theme||"auto";if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark";}catch(e){if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}</script>
+<title>Từ vựng IELTS Reading – 4 bài đọc</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#15171c; --ink2:#454a57; --muted:#7b808c; --line:#e8e9ee; --line2:#d8dbe2;
+  --c:#4f46e5; --ct:#4f46e51a;
+  --good:#15803d; --good-bg:#ecfdf3; --good-line:#b7ebc9;
+  --bad:#c81e1e; --bad-bg:#fef2f2; --bad-line:#f8c9c9;
+  --warn:#9a4a07; --warn-bg:#fff8eb; --warn-line:#f6dcae;
+  --sh:0 1px 2px rgba(16,24,40,.04),0 2px 10px rgba(16,24,40,.04);
+  --sh2:0 8px 24px rgba(16,24,40,.09);
+  --subtle:#f6f7f9; --hover:#eceef2; --track:#edeff3; --muted2:#b3b7c1; --mark:#fff0b3; --mark-ink:inherit; --ipa:#5d6273;
+  --barbg:rgba(246,247,249,.86); --good-ink:#14532d; --warn-ink:#78350f; --bad-ink:#7f1d1d; --on-c:#fff;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0e1014; --card:#171a20; --ink:#e9ebef; --ink2:#b7bcc6; --muted:#8a909c; --line:#252931; --line2:#343944;
+  --good:#4ade80; --good-bg:#0f2418; --good-line:#1e4d30; --good-ink:#c6f6d5;
+  --bad:#f87171; --bad-bg:#2a1416; --bad-line:#5a2427; --bad-ink:#fecaca;
+  --warn:#fbbf24; --warn-bg:#271e0e; --warn-line:#56421a; --warn-ink:#fde68a;
+  --sh:0 1px 2px rgba(0,0,0,.35),0 2px 10px rgba(0,0,0,.25); --sh2:0 10px 28px rgba(0,0,0,.45);
+  --subtle:#1d2027; --hover:#23272f; --track:#2a2e37; --muted2:#5d636f; --mark:#5b4813; --mark-ink:#fff4cc; --ipa:#a5abb8;
+  --barbg:rgba(14,16,20,.82); --on-c:#0e1014;
+  color-scheme:dark;
+}
+:root[data-theme="dark"] .seg button.on{background:#323743;box-shadow:none}
+:root[data-theme="dark"] .sheet-wrap{background:rgba(0,0,0,.6)}
+:root[data-theme="dark"] .logo{background:#6366f1}
+body{transition:background-color .2s,color .2s}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+
+/* shell */
+.shell{display:flex;min-height:100vh}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.side{display:none}
+.content{max-width:980px;width:100%;margin:0 auto;padding:22px 20px 56px}
+
+/* sidebar */
+.side{flex-direction:column;width:288px;flex:0 0 288px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);padding:18px 12px 16px}
+.brand{display:flex;gap:11px;align-items:center;padding:4px 10px 16px}
+.logo{width:36px;height:36px;border-radius:11px;background:#4f46e5;color:#fff;display:grid;place-items:center;flex:0 0 auto}
+.logo svg.i{width:20px;height:20px}
+.brand b{display:block;font-size:15px;letter-spacing:-.01em}
+.brand small{display:block;color:var(--muted);font-size:12px}
+.side-prog{margin:0 10px 8px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.side-prog .row1{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.side-prog .row1 b{color:var(--ink)}
+.nav-lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;padding:16px 10px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;color:var(--ink2);font-size:14px;transition:background .12s}
+.nav-item:hover{background:var(--hover)}
+.nav-item.on{background:var(--tc-bg);color:var(--ink);font-weight:600}
+.ni{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--tc-bg);color:var(--tc);flex:0 0 auto}
+.ni svg.i{width:16px;height:16px}
+.nav-item.on .ni{background:var(--tc);color:var(--on-c)}
+.nn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nc{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.side-foot{margin-top:auto;padding:14px 10px 0;font-size:12px;color:var(--muted)}
+.linkbtn{color:var(--muted);text-decoration:underline;font-size:12px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--barbg);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:980px;margin:0 auto;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top));display:flex;align-items:center;gap:8px;min-height:60px}
+.ibtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--ink2);flex:0 0 auto;transition:background .12s}
+.ibtn:hover{background:var(--hover)}
+.bar-title{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:2px 4px;border-radius:10px}
+.bar-title b{font-size:16px;letter-spacing:-.01em;display:flex;align-items:center;gap:4px;max-width:100%}
+.bar-title b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-title b svg.i{width:16px;height:16px;color:var(--muted)}
+.bar-title small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+button.bar-title:hover{background:var(--hover)}
+.pill{font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+.qprog{height:3px;background:transparent;margin-top:-1px}
+.qprog i{display:block;height:100%;background:var(--c);transition:width .3s}
+
+/* generic */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
+.sec{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:30px 2px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar-p{height:6px;background:var(--track);border-radius:99px;overflow:hidden}
+.bar-p>i{display:block;height:100%;background:var(--tc,var(--c));border-radius:99px;transition:width .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:600;font-size:14px;color:var(--ink);transition:background .12s,filter .12s,border-color .12s;white-space:nowrap}
+.btn:hover{background:var(--subtle)}
+.btn svg.i{width:18px;height:18px}
+.btn.primary{background:var(--c);border-color:var(--c);color:var(--on-c)}
+.btn.primary:hover{filter:brightness(1.08);background:var(--c)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink2);font-weight:500}
+.btn.ghost:hover{background:var(--hover)}
+.btn.sm{height:36px;padding:0 12px;font-size:13.5px;border-radius:10px}
+.btn.good{background:var(--good-bg);border-color:var(--good-line);color:var(--good)}
+.btn:disabled{opacity:.4;cursor:default}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--hover);border-radius:11px;padding:3px;gap:2px}
+.seg button{padding:6px 12px;border-radius:8px;font-size:13.5px;color:var(--ink2);white-space:nowrap;transition:background .12s}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(16,24,40,.1)}
+.seg button .segi svg.i{width:15px;height:15px;vertical-align:-3px;margin-right:5px}
+.seg button .n{color:var(--muted);font-weight:500;margin-left:3px;font-size:12.5px}
+.optrow{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.ol{font-size:13px;color:var(--muted)}
+.pos{font-size:11.5px;color:var(--c);background:var(--ct);border-radius:6px;padding:1px 7px;font-weight:600;white-space:nowrap}
+.ipa{font-family:"Lucida Sans Unicode","Arial Unicode MS","Segoe UI",sans-serif;color:var(--ipa);font-size:14px}
+.spk{width:34px;height:34px;border-radius:10px;display:inline-grid;place-items:center;color:var(--c);flex:0 0 auto;transition:background .12s}
+.spk:hover{background:var(--ct)}
+.spk svg.i{width:18px;height:18px}
+mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2px;font-style:normal;font-weight:600}
+.empty{text-align:center;color:var(--muted);padding:48px 16px}
+.empty .btn{margin-top:14px}
+
+/* home */
+.hero{display:flex;gap:28px;align-items:center;justify-content:space-between;padding:28px}
+.hero h1{font-size:28px;line-height:1.2;margin:0 0 8px;letter-spacing:-.025em}
+.hero p{margin:0 0 20px;color:var(--ink2);max-width:520px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.hstat{display:flex;align-items:center;gap:18px;flex:0 0 auto}
+.ring{position:relative;width:120px;height:120px;flex:0 0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.ring-txt b{font-size:26px;letter-spacing:-.02em}
+.ring-txt span{font-size:11.5px;color:var(--muted);margin-top:3px}
+.stats{display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--ink2)}
+.stats div{display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.stats b{font-variant-numeric:tabular-nums;color:var(--ink);min-width:28px;display:inline-block}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tcard{padding:16px;display:flex;flex-direction:column;gap:12px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.tcard:hover{border-color:var(--tc);transform:translateY(-2px);box-shadow:var(--sh2)}
+.ticon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--tc-bg);color:var(--tc);flex:0 0 auto}
+.tname{font-weight:650;font-weight:600;font-size:15px;line-height:1.3;min-height:2.6em}
+.tfoot{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tfoot .bar-p{flex:1}
+.tcard.wide{flex-direction:row;align-items:center}
+.tcard.wide .tname{min-height:0}
+.foot{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* topic page */
+.thead{display:flex;gap:18px;align-items:center;padding:22px}
+.ticon.lg{width:58px;height:58px;border-radius:16px}
+.ticon.lg svg.i{width:28px;height:28px}
+.thead .grow{flex:1;min-width:0}
+.thead h1{font-size:23px;margin:0;letter-spacing:-.02em;line-height:1.25}
+.thead p{margin:3px 0 12px;color:var(--muted);font-size:13.5px}
+.scope-row{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mcard{display:flex;align-items:center;gap:14px;padding:16px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.mcard:hover{border-color:var(--c);transform:translateY(-1px);box-shadow:var(--sh2)}
+.micon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--ct);color:var(--c);flex:0 0 auto}
+.micon svg.i{width:22px;height:22px}
+.mtext{flex:1;min-width:0}
+.mtext b{display:block;font-size:15px}
+.mtext small{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin-top:1px}
+.chev{color:var(--muted2)}
+
+/* word list */
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.search{flex:1 1 260px;position:relative}
+.search svg.i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);width:18px;height:18px}
+.input{border:1px solid var(--line2);background:var(--card);border-radius:12px;height:46px;padding:0 14px;font-size:16px;outline:none;width:100%;color:var(--ink);transition:border-color .12s,box-shadow .12s}
+.search .input{padding-left:38px}
+.input:focus{border-color:var(--c);box-shadow:0 0 0 4px var(--ct)}
+.input:disabled{background:var(--subtle);color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:12px}
+.wcard{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.wcard.known{border-color:var(--good-line)}
+.wtop{display:flex;align-items:center;gap:8px}
+.wen{font-weight:700;font-size:17px;letter-spacing:-.01em}
+.wtop .spk{margin-left:auto}
+.wvi{font-size:15px}
+.wex{font-size:13.5px;color:var(--muted);font-style:italic;border-left:3px solid var(--line);padding-left:10px}
+.wform{font-size:12.5px;color:var(--muted)}
+.wfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.src{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;min-width:0}
+.src svg.i{width:14px;height:14px}
+.src span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:99px;font-size:12.5px;padding:4px 10px;color:var(--muted);white-space:nowrap;transition:all .12s}
+.kbtn svg.i{width:14px;height:14px}
+.kbtn:hover{border-color:var(--line2);color:var(--ink2)}
+.kbtn.on{background:var(--good-bg);border-color:var(--good-line);color:var(--good);font-weight:600}
+
+/* flashcards */
+.flash{max-width:580px;margin:0 auto}
+.fcard{perspective:1400px;height:330px;cursor:pointer;margin:6px 0 16px;-webkit-tap-highlight-color:transparent}
+.fin{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.fcard.flip .fin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px;text-align:center;border-radius:22px}
+.face.back{transform:rotateY(180deg);overflow-y:auto}
+.face .big{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.face .mid{font-size:22px;font-weight:600;line-height:1.35}
+.face .ipa{font-size:17px}
+.face .wex{text-align:left}
+.face .hint{position:absolute;bottom:14px;left:0;right:0;font-size:12px;color:var(--muted)}
+.fnav{display:flex;gap:8px;justify-content:center;align-items:center}
+.fcount{text-align:center;color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+
+/* quiz */
+.quiz{max-width:660px;margin:0 auto}
+.qmeta{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted);margin-bottom:10px;gap:10px}
+.score{display:flex;gap:12px;font-variant-numeric:tabular-nums}
+.score span{display:inline-flex;align-items:center;gap:4px}
+.score svg.i{width:16px;height:16px}
+.score .g{color:var(--good)} .score .r{color:var(--bad)}
+.qcard{padding:24px}
+.qlabel{font-size:13px;color:var(--muted);margin-bottom:6px}
+.qword{font-size:28px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap;letter-spacing:-.02em;line-height:1.25}
+.qword.vi{font-size:22px;letter-spacing:-.01em}
+.qcard .ipa{font-size:16px;margin-top:2px}
+.qex{margin-top:14px;font-size:14.5px;color:var(--ink2);font-style:italic;background:var(--subtle);border-radius:12px;padding:11px 14px}
+.blank{font-style:normal;font-weight:700;color:var(--c);letter-spacing:.06em}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px;font-size:15.5px;display:flex;gap:12px;align-items:center;transition:border-color .12s,background .12s;color:var(--ink);min-height:52px}
+.opt:hover:not(:disabled){border-color:var(--c);background:var(--ct)}
+.opt .k{flex:0 0 26px;height:26px;border-radius:8px;background:var(--hover);display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--muted)}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.right .k{background:var(--good);color:var(--on-c)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .k{background:var(--bad);color:var(--on-c)}
+.opt:disabled{cursor:default}
+.answer{display:flex;gap:8px;margin-top:18px}
+.answer .input{flex:1;min-width:0}
+.helpers{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+.hint-txt{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;color:var(--c);font-size:16px;margin-top:12px;font-weight:600}
+.fb{margin-top:16px;border-radius:14px;padding:13px 15px;font-size:15px;border:1px solid}
+.fb.right{background:var(--good-bg);border-color:var(--good-line);color:var(--good-ink)}
+.fb.close{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-ink)}
+.fb.wrong{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad-ink)}
+.fb .t{font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.fb .t svg.i{width:18px;height:18px}
+.fb .ipa{color:inherit;opacity:.8;font-size:13.5px}
+.fb .ex{font-style:italic;font-size:13.5px;opacity:.9;margin-top:6px}
+.fb .ov{margin-top:8px;border-radius:8px;padding:4px 10px;font-size:13px;background:rgba(0,0,0,.06)}
+.typed{font-family:ui-monospace,Menlo,monospace;text-decoration:line-through}
+.next{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:8px}
+.next>.btn:last-child{margin-left:auto}
+.kbd{font-size:12px;color:var(--muted)}
+.kbd kbd{background:var(--card);border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-family:inherit;font-size:11.5px}
+.listen{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0 2px}
+.play{width:88px;height:88px;border-radius:50%;background:var(--c);color:var(--on-c);display:grid;place-items:center;box-shadow:0 10px 24px var(--ct),0 4px 10px rgba(0,0,0,.08);transition:transform .12s}
+.play:hover{transform:scale(1.05)} .play:active{transform:scale(.96)}
+.play svg.i{width:36px;height:36px}
+.listen-vi{font-size:17px;font-weight:600;text-align:center}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.summary{text-align:center;padding:32px 22px}
+.summary .em{font-size:48px;line-height:1}
+.summary .big{font-size:36px;font-weight:800;letter-spacing:-.02em;margin:10px 0 2px}
+.summary ul{list-style:none;padding:0;margin:20px auto;max-width:480px;text-align:left;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.summary li{padding:10px 14px;border-bottom:1px solid var(--line);font-size:14.5px}
+.summary li:last-child{border-bottom:0}
+.summary .actions{justify-content:center}
+
+/* settings */
+.settings{max-width:760px;margin:0 auto}
+.sgroup{padding:4px 18px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.srow:last-child{border-bottom:0}
+.stext{flex:1 1 260px;min-width:0}
+.stext b{display:block;font-size:15px}
+.stext small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px}
+.sctrl{flex:0 0 auto}
+.btn.danger{color:var(--bad);border-color:var(--bad-line)}
+.btn.danger:hover{background:var(--bad-bg)}
+.snote{color:var(--muted);font-size:12.5px;text-align:center;margin-top:18px}
+.optsum{display:flex;align-items:center;gap:10px;margin-top:22px;padding:12px 16px;border:1px dashed var(--line2);border-radius:14px;color:var(--ink2);font-size:13.5px;transition:background .12s}
+.optsum:hover{background:var(--card)}
+.optsum svg.i{width:18px;height:18px;color:var(--muted)}
+.optsum span{flex:1;min-width:0}
+.optsum b{color:var(--c);font-size:13.5px}
+.optsum.slim{margin:0 0 14px;padding:9px 14px}
+
+/* sheet */
+.sheet-wrap{position:fixed;inset:0;background:rgba(15,18,25,.42);z-index:60;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet-wrap.open{opacity:1;pointer-events:auto}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:86vh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;transform:translateY(30px);transition:transform .25s cubic-bezier(.2,.7,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+.sheet-wrap.open .sheet{transform:none}
+.grab{width:40px;height:4px;border-radius:9px;background:var(--line2);margin:10px auto 0}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 6px 20px}
+.sheet-head b{font-size:16px}
+.sheet-list{overflow-y:auto;padding:4px 10px 16px}
+.sheet-list .nav-item{padding:10px;font-size:15px}
+.sheet-list .ni{width:34px;height:34px;border-radius:10px}
+
+.only-d{display:none!important}
+.tap-touch{display:none}
+
+@media (min-width:1000px){
+  .side{display:flex}
+  .only-d{display:revert!important}
+  .only-m{display:none!important}
+  .bar-title .tchev{display:none}
+  button.bar-title{pointer-events:none}
+}
+@media (max-width:640px){
+  .content{padding:16px 14px 44px}
+  .hero{flex-direction:column-reverse;align-items:stretch;gap:20px;padding:20px}
+  .hero h1{font-size:23px}
+  .hero p{margin-bottom:16px;font-size:14.5px}
+  .actions .btn{flex:1 1 auto;white-space:normal;height:auto;min-height:44px;padding:10px 14px;text-align:center;line-height:1.3}
+  .hstat{gap:16px}
+  .ring{width:96px;height:96px}
+  .ring-txt b{font-size:21px}
+  .sec{margin:24px 2px 10px}
+  .tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tcard{padding:14px;gap:10px}
+  .tname{font-size:14px}
+  .ticon{width:38px;height:38px}
+  .thead{padding:16px;gap:14px}
+  .ticon.lg{width:48px;height:48px;border-radius:14px}
+  .thead h1{font-size:19px}
+  .mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mcard{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
+  .mcard .chev{display:none}
+  .micon{width:42px;height:42px}
+  .mtext b{font-size:14.5px}
+  .mtext small{font-size:12.5px}
+  .seg button{padding:6px 10px;font-size:13px}
+  .sgroup{padding:2px 14px}
+  .sctrl{flex:1 1 100%}
+  .qcard{padding:18px 16px}
+  .qword{font-size:23px}
+  .qword.vi{font-size:19px}
+  .opt{padding:12px;font-size:15px}
+  .fcard{height:300px}
+  .face{padding:20px 18px}
+  .face .big{font-size:26px}
+  .face .mid{font-size:19px}
+  .play{width:80px;height:80px}
+  .summary{padding:26px 16px}
+  .summary .big{font-size:30px}
+}
+@media (hover:none) and (pointer:coarse){
+  .kbd{display:none}
+  .tap-key{display:none} .tap-touch{display:inline}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="bar" id="bar"></header>
+    <main class="content" id="view"></main>
+  </div>
+</div>
+<div class="sheet-wrap" id="sheet"><div class="sheet" role="dialog" aria-label="Chọn chủ đề"><div class="grab"></div>
+  <div class="sheet-head"><b>Chọn chủ đề</b><button class="ibtn" data-close-sheet aria-label="Đóng"></button></div>
+  <div class="sheet-list" id="sheetList"></div></div></div>
+
+<script>
+const TOPICS = [{"id": "sci", "icon": "🔬", "name": "Khoa học & Nghiên cứu", "words": [{"en": "researcher", "pos": "n", "vi": "nhà nghiên cứu", "ex": "Researchers at Harvard University in the US looked at the effects", "src": "H", "ipa": "/rɪˈsɜːtʃə/"}, {"en": "principal investigator", "pos": "n phr", "vi": "nghiên cứu viên chính; trưởng nhóm nghiên cứu", "ex": "assistant professor of environmental health and principal investigator of the studies", "src": "H", "ipa": "/ˌprɪnsəpl ɪnˈvestɪɡeɪtə/"}, {"en": "analysis", "pos": "n", "vi": "sự phân tích; bản phân tích", "ex": "an analysis by the team showed", "src": "H", "ipa": "/əˈnæləsɪs/"}, {"en": "conduct", "pos": "v", "vi": "tiến hành; thực hiện", "ex": "The team's first study, published in Environmental Health Perspectives, was conducted at the Syracuse Center of Excellence", "src": "H", "ipa": "/kənˈdʌkt/"}, {"en": "participant", "pos": "n", "vi": "người tham gia", "ex": "The cognitive tasks used in the study had participants respond to online scenarios", "src": "H", "ipa": "/pɑːˈtɪsɪpənt/"}, {"en": "scenario", "pos": "n", "vi": "tình huống; kịch bản", "ex": "online scenarios that mimic real-life situations", "src": "H", "ipa": "/səˈnɑːriəʊ/"}, {"en": "findings", "pos": "n", "vi": "kết quả nghiên cứu; phát hiện", "ex": "The findings are remarkable", "src": "H", "ipa": "/ˈfaɪndɪŋz/"}, {"en": "well-controlled study", "pos": "n phr", "vi": "nghiên cứu được kiểm soát chặt chẽ", "ex": "showing in a well-controlled study", "src": "H", "ipa": "/ˌwel kənˈtrəʊld ˈstʌdi/"}, {"en": "replicate", "pos": "v", "vi": "lặp lại (thí nghiệm); tái lập", "ex": "If these findings are replicated in other labs", "src": "H", "ipa": "/ˈreplɪkeɪt/"}, {"en": "methodology", "pos": "n", "vi": "phương pháp luận; phương pháp nghiên cứu", "ex": "Using the same methodology, they compared test scores", "src": "H", "ipa": "/ˌmeθəˈdɒlədʒi/"}, {"en": "examine", "pos": "v", "vi": "kiểm tra; xem xét kỹ", "ex": "When the team examined the buildings for differences", "src": "H", "ipa": "/ɪɡˈzæmɪn/"}, {"en": "research fellow", "pos": "n phr", "vi": "nghiên cứu viên", "ex": "notes Harvard research fellow Piers MacNaughton", "src": "H", "ipa": "/rɪˈsɜːtʃ ˌfeləʊ/"}, {"en": "blinded to the conditions", "pos": "phr", "vi": "không được biết về điều kiện thí nghiệm (thí nghiệm mù)", "ex": "The office workers were blinded to the conditions.", "src": "H", "ipa": "/ˈblaɪndɪd tə ðə kənˈdɪʃnz/"}, {"en": "pre-test", "pos": "n", "vi": "bài kiểm tra trước", "ex": "Eyler conducted a pre-test before people moved in", "src": "H", "ipa": "/ˈpriː test/"}, {"en": "collect data", "pos": "v phr", "vi": "thu thập dữ liệu", "ex": "Her team collected data on the three main features", "src": "H", "form": "collected data", "ipa": "/kəˌlekt ˈdeɪtə/"}, {"en": "factor", "pos": "n", "vi": "yếu tố; nhân tố", "ex": "other factors, such as how someone feels about their working environment", "src": "H", "ipa": "/ˈfæktə/"}, {"en": "experiment", "pos": "n", "vi": "thí nghiệm; thực nghiệm", "ex": "a new philosophy, based on experiment and observation of the real world", "src": "J", "ipa": "/ɪkˈsperɪmənt/"}, {"en": "observation", "pos": "n", "vi": "sự quan sát", "ex": "based on experiment and observation of the real world", "src": "J", "ipa": "/ˌɒbzəˈveɪʃn/"}, {"en": "investigate", "pos": "v", "vi": "điều tra; nghiên cứu", "ex": "Ray investigated it for himself", "src": "J", "ipa": "/ɪnˈvestɪɡeɪt/"}, {"en": "investigation", "pos": "n", "vi": "cuộc điều tra; sự nghiên cứu", "ex": "a more comprehensive investigation of nature", "src": "J", "ipa": "/ɪnˌvestɪˈɡeɪʃn/"}, {"en": "classify", "pos": "v", "vi": "phân loại", "ex": "attempt to classify living things according to careful observation", "src": "J", "ipa": "/ˈklæsɪfaɪ/"}, {"en": "evidence", "pos": "n", "vi": "bằng chứng", "ex": "researchers point to evidence that in the past 15 years", "src": "G", "ipa": "/ˈevɪdəns/"}, {"en": "systematically", "pos": "adv", "vi": "một cách có hệ thống", "ex": "by collecting evidence systematically", "src": "J", "ipa": "/ˌsɪstəˈmætɪkli/"}, {"en": "scientific literature", "pos": "n phr", "vi": "tài liệu khoa học", "ex": "started looking through the scientific literature", "src": "G", "ipa": "/ˌsaɪənˈtɪfɪk ˈlɪtrətʃə/"}, {"en": "insight", "pos": "n", "vi": "hiểu biết sâu sắc; cái nhìn sâu sắc", "ex": "Recent studies have allowed researchers new insights into giraffes' social structures", "src": "G", "ipa": "/ˈɪnsaɪt/"}, {"en": "indicate", "pos": "v", "vi": "chỉ ra; cho thấy", "ex": "Research indicates that giraffes also have excellent sight", "src": "G", "ipa": "/ˈɪndɪkeɪt/"}, {"en": "multidisciplinary", "pos": "adj", "vi": "đa ngành; liên ngành", "ex": "Eyler sees multidisciplinary collaboration as the key to success", "src": "H", "ipa": "/ˌmʌltidɪsəˈplɪnəri/"}]}, {"id": "health", "icon": "🩺", "name": "Sức khỏe & Cơ thể", "words": [{"en": "cognitive performance", "pos": "n phr", "vi": "hiệu suất nhận thức; khả năng tư duy", "ex": "the effects of indoor air quality on workers' cognitive performance", "src": "H", "ipa": "/ˈkɒɡnətɪv pəˈfɔːməns/"}, {"en": "environmental health", "pos": "n phr", "vi": "sức khỏe môi trường", "ex": "assistant professor of environmental health", "src": "H", "ipa": "/ɪnˌvaɪrənˈmentl ˈhelθ/"}, {"en": "public health", "pos": "n phr", "vi": "y tế công cộng; sức khỏe cộng đồng", "ex": "assistant dean for public health at the Brown School", "src": "H", "ipa": "/ˌpʌblɪk ˈhelθ/"}, {"en": "physical activity", "pos": "n phr", "vi": "hoạt động thể chất", "ex": "design elements intended to foster more collaboration and physical activity", "src": "H", "ipa": "/ˌfɪzɪkl ækˈtɪvəti/"}, {"en": "toxic", "pos": "adj", "vi": "độc hại", "ex": "the toxic by-products of office supplies", "src": "H", "ipa": "/ˈtɒksɪk/"}, {"en": "by-product", "pos": "n", "vi": "sản phẩm phụ", "ex": "the toxic by-products of office supplies", "src": "H", "ipa": "/ˈbaɪ ˌprɒdʌkt/"}, {"en": "volatile organic compounds", "pos": "n phr", "vi": "hợp chất hữu cơ dễ bay hơi", "ex": "carbon dioxide and volatile organic compounds, or VOCs", "src": "H", "ipa": "/ˈvɒlətaɪl ɔːˈɡænɪk ˈkɒmpaʊndz/"}, {"en": "folk medicine", "pos": "n phr", "vi": "y học dân gian", "ex": "a healer who was an expert in folk medicine", "src": "J", "ipa": "/ˈfəʊk ˌmedsn/"}, {"en": "herb", "pos": "n", "vi": "thảo mộc; cây thuốc", "ex": "the use of herbs to treat ailments", "src": "J", "ipa": "/hɜːb/"}, {"en": "ailment", "pos": "n", "vi": "bệnh tật (nhẹ); chứng bệnh", "ex": "the use of herbs to treat ailments", "src": "J", "ipa": "/ˈeɪlmənt/"}, {"en": "healer", "pos": "n", "vi": "người chữa bệnh; thầy lang", "ex": "a healer who was an expert in folk medicine", "src": "J", "ipa": "/ˈhiːlə/"}, {"en": "illness", "pos": "n", "vi": "bệnh; sự đau ốm", "ex": "he suffered an illness in his early twenties", "src": "J", "ipa": "/ˈɪlnəs/"}, {"en": "recover", "pos": "v", "vi": "hồi phục; bình phục", "ex": "ride in the fresh air while recovering", "src": "J", "ipa": "/rɪˈkʌvə/"}, {"en": "cardiovascular system", "pos": "n phr", "vi": "hệ tim mạch", "ex": "the greatest challenge to the giraffe's cardiovascular system", "src": "G", "ipa": "/ˌkɑːdiəʊˈvæskjələ ˌsɪstəm/"}, {"en": "vein", "pos": "n", "vi": "tĩnh mạch", "ex": "The outside of a giraffe's veins are extremely thick", "src": "G", "ipa": "/veɪn/"}, {"en": "tissue", "pos": "n", "vi": "mô (cơ thể)", "ex": "to prevent blood leaking into surrounding tissue", "src": "G", "ipa": "/ˈtɪʃuː/"}, {"en": "leak", "pos": "v", "vi": "rò rỉ; rỉ ra", "ex": "to prevent blood leaking into surrounding tissue", "src": "G", "ipa": "/liːk/"}, {"en": "circulation", "pos": "n", "vi": "sự tuần hoàn (máu)", "ex": "the amount of blood pumped into circulation is modest", "src": "G", "ipa": "/ˌsɜːkjəˈleɪʃn/"}, {"en": "spine", "pos": "n", "vi": "cột sống", "ex": "large muscles attached to the lower spine", "src": "G", "ipa": "/spaɪn/"}, {"en": "vertebrae", "pos": "n (pl)", "vi": "đốt sống (số nhiều)", "ex": "The giraffe's long neck is due to the length of the vertebrae", "src": "G", "ipa": "/ˈvɜːtɪbriː/"}, {"en": "nerve", "pos": "n", "vi": "dây thần kinh", "ex": "signals from the nerves travel at about the same speed", "src": "G", "ipa": "/nɜːv/"}, {"en": "physiology", "pos": "n", "vi": "sinh lý học; đặc điểm sinh lý", "ex": "sheds light on both its physiology and its behavior", "src": "G", "ipa": "/ˌfɪziˈɒlədʒi/"}, {"en": "faint", "pos": "v", "vi": "ngất; xỉu", "ex": "raise its head again quickly without fainting", "src": "G", "ipa": "/feɪnt/"}, {"en": "digest", "pos": "v", "vi": "tiêu hóa", "ex": "all digested in its four-chambered stomach", "src": "G", "ipa": "/daɪˈdʒest/"}, {"en": "four-chambered stomach", "pos": "n phr", "vi": "dạ dày bốn ngăn", "ex": "all digested in its four-chambered stomach", "src": "G", "ipa": "/ˌfɔː ˈtʃeɪmbəd ˈstʌmək/"}]}, {"id": "animal", "icon": "🦒", "name": "Động vật & Hoang dã", "words": [{"en": "in the wild", "pos": "phr", "vi": "trong tự nhiên hoang dã", "ex": "until recently almost nobody studied giraffes in the wild", "src": "G", "ipa": "/ɪn ðə ˈwaɪld/"}, {"en": "native habitat", "pos": "n phr", "vi": "môi trường sống bản địa", "ex": "this graceful giant in its native habitat", "src": "G", "ipa": "/ˌneɪtɪv ˈhæbɪtæt/"}, {"en": "species", "pos": "n", "vi": "loài", "ex": "classified as a single species", "src": "G", "ipa": "/ˈspiːʃiːz/"}, {"en": "variety", "pos": "n", "vi": "biến thể; phân loài; giống", "ex": "a single species with up to nine varieties", "src": "G", "form": "varieties", "ipa": "/vəˈraɪəti/"}, {"en": "endangered", "pos": "adj", "vi": "có nguy cơ tuyệt chủng", "ex": "The giraffe is not listed as endangered", "src": "G", "ipa": "/ɪnˈdeɪndʒəd/"}, {"en": "population", "pos": "n", "vi": "quần thể; số lượng cá thể", "ex": "the population has fallen some 40 percent", "src": "G", "ipa": "/ˌpɒpjuˈleɪʃn/"}, {"en": "social structure", "pos": "n phr", "vi": "cấu trúc xã hội", "ex": "new insights into giraffes' social structures", "src": "G", "ipa": "/ˌsəʊʃl ˈstrʌktʃə/"}, {"en": "feeding grounds", "pos": "n phr", "vi": "bãi kiếm ăn", "ex": "clues to the best feeding grounds", "src": "G", "ipa": "/ˈfiːdɪŋ ɡraʊndz/"}, {"en": "calf", "pos": "n", "vi": "con non (bê, nghé...)", "ex": "Mother giraffes have displayed signs of grief after losing their young, known as calves", "src": "G", "form": "calves", "ipa": "/kɑːf/"}, {"en": "bull", "pos": "n", "vi": "con đực (trưởng thành)", "ex": "Male giraffes, known as bulls", "src": "G", "form": "bulls", "ipa": "/bʊl/"}, {"en": "predator", "pos": "n", "vi": "thú săn mồi; kẻ săn mồi", "ex": "Giraffe calves are extremely vulnerable to predators", "src": "G", "ipa": "/ˈpredətə/"}, {"en": "vulnerable", "pos": "adj", "vi": "dễ bị tổn thương; dễ bị tấn công", "ex": "Giraffe calves are extremely vulnerable to predators", "src": "G", "ipa": "/ˈvʌlnərəbl/"}, {"en": "dominance", "pos": "n", "vi": "sự thống trị; ưu thế", "ex": "older bulls display that dominance physically and behaviorally", "src": "G", "ipa": "/ˈdɒmɪnəns/"}, {"en": "dominant", "pos": "adj", "vi": "thống trị; chiếm ưu thế", "ex": "should a dominant older bull come into view", "src": "G", "ipa": "/ˈdɒmɪnənt/"}, {"en": "posture", "pos": "n", "vi": "tư thế; dáng đứng", "ex": "the male's posture becomes prouder and more vertical", "src": "G", "ipa": "/ˈpɒstʃə/"}, {"en": "rival", "pos": "n", "vi": "đối thủ; kẻ cạnh tranh", "ex": "to slam his head against his rival", "src": "G", "ipa": "/ˈraɪvl/"}, {"en": "clash", "pos": "n", "vi": "cuộc đụng độ; xung đột", "ex": "Clashes have been witnessed between adults", "src": "G", "ipa": "/klæʃ/"}, {"en": "camouflage", "pos": "n", "vi": "sự ngụy trang", "ex": "which serves as camouflage", "src": "G", "ipa": "/ˈkæməflɑːʒ/"}, {"en": "blend in with", "pos": "v phr", "vi": "hòa lẫn với", "ex": "allowing them to blend in with the light and shade patterns", "src": "G", "ipa": "/ˌblend ˈɪn wɪð/"}, {"en": "graze", "pos": "v", "vi": "gặm cỏ; ăn (lá, cỏ)", "ex": "Grazing giraffes are hard to see even a few meters away", "src": "G", "form": "Grazing", "ipa": "/ɡreɪz/"}, {"en": "coat", "pos": "n", "vi": "bộ lông (động vật)", "ex": "The coat has dark patches separated by light hair", "src": "G", "ipa": "/kəʊt/"}, {"en": "patch", "pos": "n", "vi": "mảng; đốm", "ex": "The coat has dark patches separated by light hair", "src": "G", "ipa": "/pætʃ/"}, {"en": "fur", "pos": "n", "vi": "lông thú", "ex": "whether the fur on their legs is plain or patterned", "src": "G", "ipa": "/fɜː/"}, {"en": "hoof", "pos": "n", "vi": "móng guốc", "ex": "a rock beneath its hoof", "src": "G", "ipa": "/huːf/"}, {"en": "mammal", "pos": "n", "vi": "động vật có vú", "ex": "in rats or other mammals", "src": "G", "ipa": "/ˈmæml/"}, {"en": "adaptation", "pos": "n", "vi": "sự thích nghi", "ex": "Other adaptations in the cardiovascular system", "src": "G", "ipa": "/ˌædæpˈteɪʃn/"}, {"en": "preservation", "pos": "n", "vi": "sự bảo tồn", "ex": "increase their ability to work with preservation", "src": "G", "ipa": "/ˌprezəˈveɪʃn/"}, {"en": "scarce", "pos": "adj", "vi": "khan hiếm; hiếm", "ex": "the giraffe becomes scarcer", "src": "G", "ipa": "/skeəs/"}, {"en": "grasp", "pos": "v", "vi": "nắm chặt; túm lấy", "ex": "can together grasp a branch", "src": "G", "ipa": "/ɡrɑːsp/"}, {"en": "pluck", "pos": "v", "vi": "bứt; ngắt; nhổ", "ex": "pluck away the leaves while avoiding thorns", "src": "G", "ipa": "/plʌk/"}]}, {"id": "nature", "icon": "🌿", "name": "Thực vật, Thiên nhiên & Môi trường", "words": [{"en": "botanist", "pos": "n", "vi": "nhà thực vật học", "ex": "English scholar and botanist John Ray", "src": "J", "ipa": "/ˈbɒtənɪst/"}, {"en": "naturalist", "pos": "n", "vi": "nhà tự nhiên học", "ex": "He explains this conversion into a naturalist", "src": "J", "ipa": "/ˈnætʃrəlɪst/"}, {"en": "flora", "pos": "n", "vi": "hệ thực vật (của một vùng)", "ex": "he became interested in the local flora", "src": "J", "ipa": "/ˈflɔːrə/"}, {"en": "the natural world", "pos": "n phr", "vi": "thế giới tự nhiên", "ex": "the study of the natural world", "src": "J", "ipa": "/ðə ˌnætʃrəl ˈwɜːld/"}, {"en": "interact with nature", "pos": "v phr", "vi": "tương tác với thiên nhiên", "ex": "the way people interacted with nature", "src": "J", "form": "interacted with nature", "ipa": "/ˌɪntərˈækt wɪð ˈneɪtʃə/"}, {"en": "living things", "pos": "n phr", "vi": "sinh vật sống; các loài sinh vật", "ex": "classify living things according to careful observation", "src": "J", "ipa": "/ˈlɪvɪŋ θɪŋz/"}, {"en": "shared characteristics", "pos": "n phr", "vi": "đặc điểm chung", "ex": "careful observation of their shared characteristics", "src": "J", "ipa": "/ˌʃeəd ˌkærəktəˈrɪstɪks/"}, {"en": "related forms", "pos": "n phr", "vi": "các dạng có quan hệ họ hàng", "ex": "comparing related forms", "src": "J", "ipa": "/rɪˌleɪtɪd ˈfɔːmz/"}, {"en": "tribe and family", "pos": "n phr", "vi": "tông và họ (bậc phân loại sinh học)", "ex": "to what tribe and family similars could be assigned", "src": "J", "ipa": "/ˈtraɪb ənd ˈfæməli/"}, {"en": "similarity", "pos": "n", "vi": "sự tương đồng; điểm giống nhau", "ex": "this taught me to search for similarities", "src": "J", "form": "similarities", "ipa": "/ˌsɪməˈlærəti/"}, {"en": "resemblance", "pos": "n", "vi": "sự giống nhau", "ex": "when there seemed to be a resemblance", "src": "J", "ipa": "/rɪˈzembləns/"}, {"en": "acacia tree", "pos": "n", "vi": "cây keo (keo gai)", "ex": "the acacia trees from which they feed", "src": "G", "ipa": "/əˈkeɪʃə triː/"}, {"en": "shoot", "pos": "n", "vi": "chồi non", "ex": "30 kilograms of leaves, shoots and vines", "src": "G", "ipa": "/ʃuːt/"}, {"en": "vine", "pos": "n", "vi": "dây leo", "ex": "30 kilograms of leaves, shoots and vines", "src": "G", "ipa": "/vaɪn/"}, {"en": "thorn", "pos": "n", "vi": "gai (cây)", "ex": "pluck away the leaves while avoiding thorns", "src": "G", "ipa": "/θɔːn/"}, {"en": "sustainability", "pos": "n", "vi": "tính bền vững; sự phát triển bền vững", "ex": "devoted to studying and developing sustainability", "src": "H", "ipa": "/səˌsteɪnəˈbɪləti/"}, {"en": "sustainable practices", "pos": "n phr", "vi": "các hoạt động bền vững", "ex": "physical activity, collaboration and sustainable practices", "src": "H", "ipa": "/səˌsteɪnəbl ˈpræktɪsɪz/"}, {"en": "environmental standards", "pos": "n phr", "vi": "tiêu chuẩn môi trường", "ex": "meeting minimum environmental standards to keep costs down", "src": "H", "ipa": "/ɪnˌvaɪrənˈmentl ˈstændədz/"}, {"en": "environmental factors", "pos": "n phr", "vi": "các yếu tố môi trường", "ex": "some often overlooked environmental factors within buildings", "src": "H", "ipa": "/ɪnˌvaɪrənˈmentl ˈfæktəz/"}]}, {"id": "build", "icon": "🏢", "name": "Kiến trúc & Nơi làm việc", "words": [{"en": "ventilation", "pos": "n", "vi": "sự thông gió", "ex": "the degree or type of ventilation", "src": "H", "ipa": "/ˌventɪˈleɪʃn/"}, {"en": "mechanical ventilation", "pos": "n phr", "vi": "thông gió cơ học", "ex": "much more outside air through mechanical ventilation", "src": "H", "ipa": "/məˌkænɪkl ˌventɪˈleɪʃn/"}, {"en": "operable windows", "pos": "n phr", "vi": "cửa sổ có thể mở được", "ex": "mechanical ventilation or operable windows", "src": "H", "ipa": "/ˈɒpərəbl ˈwɪndəʊz/"}, {"en": "airborne contaminants", "pos": "n phr", "vi": "chất gây ô nhiễm trong không khí", "ex": "airborne contaminants, lighting and noise levels", "src": "H", "ipa": "/ˈeəbɔːn kənˈtæmɪnənts/"}, {"en": "indoor air quality", "pos": "n phr", "vi": "chất lượng không khí trong nhà", "ex": "indoor air quality can significantly lower cognitive performance", "src": "H", "ipa": "/ˌɪndɔːr ˈeə ˌkwɒləti/"}, {"en": "humidity", "pos": "n", "vi": "độ ẩm", "ex": "certified buildings had lower humidity levels", "src": "H", "ipa": "/hjuːˈmɪdəti/"}, {"en": "natural light", "pos": "n phr", "vi": "ánh sáng tự nhiên", "ex": "plenty of natural light", "src": "H", "ipa": "/ˌnætʃrəl ˈlaɪt/"}, {"en": "noise levels", "pos": "n phr", "vi": "mức độ tiếng ồn", "ex": "airborne contaminants, lighting and noise levels", "src": "H", "ipa": "/ˈnɔɪz ˌlevlz/"}, {"en": "superficial", "pos": "adj", "vi": "hời hợt; bề ngoài", "ex": "focusing on superficial design features", "src": "H", "ipa": "/ˌsuːpəˈfɪʃl/"}, {"en": "building standards", "pos": "n phr", "vi": "tiêu chuẩn xây dựng", "ex": "would otherwise meet current building standards", "src": "H", "ipa": "/ˈbɪldɪŋ ˌstændədz/"}, {"en": "certified building", "pos": "n phr", "vi": "tòa nhà được chứng nhận", "ex": "certified buildings had lower humidity levels", "src": "H", "ipa": "/ˌsɜːtɪfaɪd ˈbɪldɪŋ/"}, {"en": "green building design", "pos": "n phr", "vi": "thiết kế công trình xanh", "ex": "how green building design can affect health and behavior", "src": "H", "ipa": "/ˌɡriːn ˈbɪldɪŋ dɪˌzaɪn/"}, {"en": "stairway", "pos": "n", "vi": "cầu thang", "ex": "easy access to stairways", "src": "H", "ipa": "/ˈsteəweɪ/"}, {"en": "corridor", "pos": "n", "vi": "hành lang", "ex": "designed as long corridors with private offices", "src": "H", "ipa": "/ˈkɒrɪdɔː/"}, {"en": "hallway", "pos": "n", "vi": "hành lang; lối đi", "ex": "traditional hallways designed as long corridors", "src": "H", "ipa": "/ˈhɔːlweɪ/"}, {"en": "multi-use", "pos": "adj", "vi": "đa năng; đa mục đích", "ex": "so they are multi-use", "src": "H", "ipa": "/ˌmʌlti ˈjuːs/"}, {"en": "architecture firm", "pos": "n phr", "vi": "công ty kiến trúc", "ex": "the architecture firm that designed the building", "src": "H", "ipa": "/ˈɑːkɪtektʃə fɜːm/"}, {"en": "workplace", "pos": "n", "vi": "nơi làm việc", "ex": "office supplies commonly found in the workplace", "src": "H", "ipa": "/ˈwɜːkpleɪs/"}, {"en": "office supplies", "pos": "n phr", "vi": "văn phòng phẩm", "ex": "the toxic by-products of office supplies", "src": "H", "ipa": "/ˈɒfɪs səˌplaɪz/"}, {"en": "productivity", "pos": "n", "vi": "năng suất", "ex": "the health and productivity of people in those buildings", "src": "H", "ipa": "/ˌprɒdʌkˈtɪvəti/"}, {"en": "supervision", "pos": "n", "vi": "sự giám sát", "ex": "performed their regular work under minimal supervision", "src": "H", "ipa": "/ˌsuːpəˈvɪʒn/"}, {"en": "administrative", "pos": "adj", "vi": "thuộc hành chính", "ex": "administrative, technical, professional or managerial jobs", "src": "H", "ipa": "/ədˈmɪnɪstrətɪv/"}, {"en": "bottom line", "pos": "n phr", "vi": "lợi nhuận (kết quả kinh doanh cuối cùng)", "ex": "important both for health and for companies' bottom lines", "src": "H", "ipa": "/ˌbɒtəm ˈlaɪn/"}, {"en": "keep costs down", "pos": "v phr", "vi": "giữ chi phí ở mức thấp", "ex": "meeting minimum environmental standards to keep costs down", "src": "H", "ipa": "/ˌkiːp ˈkɒsts ˈdaʊn/"}, {"en": "alteration", "pos": "n", "vi": "sự thay đổi; sự sửa đổi", "ex": "the cost of making alterations", "src": "H", "ipa": "/ˌɔːltəˈreɪʃn/"}, {"en": "construct", "pos": "v", "vi": "xây dựng", "ex": "A recently constructed building", "src": "H", "ipa": "/kənˈstrʌkt/"}, {"en": "courtyard", "pos": "n", "vi": "sân trong", "ex": "over a rope strung across a courtyard", "src": "T", "ipa": "/ˈkɔːtjɑːd/"}]}, {"id": "edu", "icon": "🎓", "name": "Giáo dục & Học thuật", "words": [{"en": "scholar", "pos": "n", "vi": "học giả", "ex": "The 17th-century English scholar and botanist John Ray", "src": "J", "ipa": "/ˈskɒlə/"}, {"en": "preface", "pos": "n", "vi": "lời tựa; lời nói đầu", "ex": "In the preface to his Synopsis of British Plants", "src": "J", "ipa": "/ˈprefəs/"}, {"en": "philosophy", "pos": "n", "vi": "triết học; triết lý", "ex": "had given way to a new philosophy", "src": "J", "ipa": "/fəˈlɒsəfi/"}, {"en": "teaching", "pos": "n", "vi": "học thuyết; lời dạy", "ex": "traditional dependence on the teaching of the Greek philosopher", "src": "J", "ipa": "/ˈtiːtʃɪŋ/"}, {"en": "be admitted to", "pos": "v phr", "vi": "được nhận vào (trường)", "ex": "Ray was admitted to Cambridge University in 1644", "src": "J", "form": "was admitted to", "ipa": "/bi ədˈmɪtɪd tə/"}, {"en": "curriculum", "pos": "n", "vi": "chương trình học", "ex": "nothing yet we would now call science in the curriculum", "src": "J", "ipa": "/kəˈrɪkjələm/"}, {"en": "the classics", "pos": "n phr", "vi": "văn học, ngôn ngữ cổ điển (Hy Lạp, La Mã)", "ex": "He studied the classics", "src": "J", "ipa": "/ðə ˈklæsɪks/"}, {"en": "humanities", "pos": "n", "vi": "các ngành nhân văn", "ex": "Lecturer in Humanities", "src": "J", "ipa": "/hjuːˈmænətiz/"}, {"en": "lecturer", "pos": "n", "vi": "giảng viên", "ex": "He was appointed Lecturer in Greek in 1651", "src": "J", "ipa": "/ˈlektʃərə/"}, {"en": "be appointed", "pos": "v phr", "vi": "được bổ nhiệm", "ex": "He was appointed Lecturer in Greek", "src": "J", "form": "was appointed", "ipa": "/bi əˈpɔɪntɪd/"}, {"en": "reputation", "pos": "n", "vi": "danh tiếng", "ex": "quickly gained a reputation as a brilliant student", "src": "J", "ipa": "/ˌrepjuˈteɪʃn/"}, {"en": "brilliant", "pos": "adj", "vi": "xuất sắc; lỗi lạc", "ex": "gained a reputation as a brilliant student", "src": "J", "ipa": "/ˈbrɪliənt/"}, {"en": "schoolmate", "pos": "n", "vi": "bạn học", "ex": "an unusually bright boy among his schoolmates", "src": "J", "ipa": "/ˈskuːlmeɪt/"}, {"en": "formal education", "pos": "n phr", "vi": "giáo dục chính quy", "ex": "none of this was part of their formal education", "src": "J", "ipa": "/ˌfɔːml ˌedʒuˈkeɪʃn/"}, {"en": "literature", "pos": "n", "vi": "tài liệu (chuyên ngành); văn liệu", "ex": "I had first to become familiar with the literature", "src": "J", "ipa": "/ˈlɪtrətʃə/"}, {"en": "authority", "pos": "n", "vi": "người có thẩm quyền; nguồn đáng tin cậy", "ex": "Having himself had no authority on the subject of plants on which to draw", "src": "J", "ipa": "/ɔːˈθɒrəti/"}, {"en": "the new learning", "pos": "n phr", "vi": "nền học thuật mới", "ex": "it reflected the spirit of the new learning", "src": "J", "ipa": "/ðə ˌnjuː ˈlɜːnɪŋ/"}, {"en": "pass on the knowledge", "pos": "v phr", "vi": "truyền lại kiến thức", "ex": "He then went on to pass on the knowledge he acquired to others", "src": "J", "ipa": "/ˌpɑːs ˈɒn ðə ˈnɒlɪdʒ/"}, {"en": "acquire", "pos": "v", "vi": "tiếp thu; có được", "ex": "Gaining skill by experience, I acquired at last the ability", "src": "J", "ipa": "/əˈkwaɪə/"}, {"en": "amateurish", "pos": "adj", "vi": "nghiệp dư; không chuyên", "ex": "a natural, if amateurish, interest in country matters", "src": "J", "ipa": "/ˈæmətərɪʃ/"}, {"en": "faculty", "pos": "n", "vi": "đội ngũ giảng viên (khoa)", "ex": "public health faculty and architects worked together", "src": "H", "ipa": "/ˈfæklti/"}, {"en": "assistant professor", "pos": "n phr", "vi": "trợ lý giáo sư (giảng viên)", "ex": "says Joseph Allen, assistant professor of environmental health", "src": "H", "ipa": "/əˌsɪstənt prəˈfesə/"}, {"en": "associate professor", "pos": "n phr", "vi": "phó giáo sư", "ex": "associate professor and assistant dean for public health", "src": "H", "ipa": "/əˌsəʊʃiət prəˈfesə/"}, {"en": "campus", "pos": "n", "vi": "khuôn viên trường", "ex": "on the Washington University campus", "src": "H", "ipa": "/ˈkæmpəs/"}, {"en": "expertise", "pos": "n", "vi": "chuyên môn", "ex": "teams of people with varied backgrounds and expertise", "src": "H", "ipa": "/ˌekspɜːˈtiːz/"}]}, {"id": "hist", "icon": "🏰", "name": "Lịch sử & Xã hội", "words": [{"en": "historian", "pos": "n", "vi": "nhà sử học", "ex": "Most historians believe the origins of the game", "src": "T", "ipa": "/hɪˈstɔːriən/"}, {"en": "date back to", "pos": "v phr", "vi": "có từ; bắt nguồn từ (thời điểm)", "ex": "the origins of the game date back to 11th- and 12th-century France", "src": "T", "ipa": "/ˌdeɪt ˈbæk tə/"}, {"en": "dating from", "pos": "phr", "vi": "có niên đại từ", "ex": "a couple of Arabic words dating from ancient Egyptian times", "src": "T", "ipa": "/ˈdeɪtɪŋ frəm/"}, {"en": "be derived from", "pos": "v phr", "vi": "bắt nguồn từ", "ex": "the name 'tennis' is derived from the Egyptian town of Tinnis", "src": "T", "form": "is derived from", "ipa": "/bi dɪˈraɪvd frəm/"}, {"en": "evolve", "pos": "v", "vi": "phát triển dần; tiến hóa", "ex": "the word 'racquet' evolved from the Arabic word", "src": "T", "ipa": "/iˈvɒlv/"}, {"en": "dispute", "pos": "v", "vi": "tranh cãi; phản đối", "ex": "Those who dispute more ancient origins argue", "src": "T", "ipa": "/dɪˈspjuːt/"}, {"en": "cite", "pos": "v", "vi": "trích dẫn; viện dẫn", "ex": "are cited as evidence", "src": "T", "ipa": "/saɪt/"}, {"en": "account", "pos": "n", "vi": "bản tường thuật; ghi chép", "ex": "some accounts report as many as 1,800 tennis courts", "src": "T", "ipa": "/əˈkaʊnt/"}, {"en": "monk", "pos": "n", "vi": "tu sĩ; thầy tu", "ex": "French monks were the first to play", "src": "T", "ipa": "/mʌŋk/"}, {"en": "monastery", "pos": "n", "vi": "tu viện", "ex": "handball against their monastery buildings", "src": "T", "ipa": "/ˈmɒnəstri/"}, {"en": "nobility", "pos": "n", "vi": "giới quý tộc", "ex": "The French nobility learned the game from the monks", "src": "T", "ipa": "/nəʊˈbɪləti/"}, {"en": "aristocracy", "pos": "n", "vi": "tầng lớp quý tộc", "ex": "a widespread diversion among the aristocracy", "src": "T", "ipa": "/ˌærɪˈstɒkrəsi/"}, {"en": "upper classes", "pos": "n phr", "vi": "tầng lớp thượng lưu", "ex": "remained exclusive to the upper classes", "src": "T", "ipa": "/ˌʌpə ˈklɑːsɪz/"}, {"en": "middle classes", "pos": "n phr", "vi": "tầng lớp trung lưu", "ex": "open-air pursuit for the English middle classes", "src": "T", "ipa": "/ˌmɪdl ˈklɑːsɪz/"}, {"en": "royal palace", "pos": "n phr", "vi": "cung điện hoàng gia", "ex": "the royal palace of Hampton Court", "src": "T", "ipa": "/ˌrɔɪəl ˈpæləs/"}, {"en": "ban", "pos": "v", "vi": "cấm", "ex": "tried to ban it", "src": "T", "ipa": "/bæn/"}, {"en": "exclusive to", "pos": "adj phr", "vi": "dành riêng cho", "ex": "remained exclusive to the upper classes", "src": "T", "ipa": "/ɪkˈskluːsɪv tə/"}, {"en": "widespread", "pos": "adj", "vi": "phổ biến rộng rãi", "ex": "such a widespread diversion among the aristocracy", "src": "T", "ipa": "/ˈwaɪdspred/"}, {"en": "fashionable", "pos": "adj", "vi": "hợp thời; thời thượng", "ex": "As it became increasingly fashionable", "src": "T", "ipa": "/ˈfæʃnəbl/"}, {"en": "popularity", "pos": "n", "vi": "sự phổ biến; sự nổi tiếng", "ex": "gained more popularity over the 14th and 15th centuries", "src": "T", "ipa": "/ˌpɒpjuˈlærəti/"}, {"en": "ancestor", "pos": "n", "vi": "tổ tiên; tiền thân", "ex": "a carryover from the game's indoor ancestor", "src": "T", "ipa": "/ˈænsestə/"}, {"en": "carryover", "pos": "n", "vi": "phần còn sót lại; di sản (từ cái cũ)", "ex": "a carryover from the game's indoor ancestor", "src": "T", "ipa": "/ˈkæriəʊvə/"}, {"en": "blacksmith", "pos": "n", "vi": "thợ rèn", "ex": "His father was a village blacksmith", "src": "J", "ipa": "/ˈblæksmɪθ/"}, {"en": "church official", "pos": "n phr", "vi": "chức sắc nhà thờ", "ex": "his talents were recognised by a church official", "src": "J", "ipa": "/ˈtʃɜːtʃ əˌfɪʃl/"}, {"en": "landowner", "pos": "n", "vi": "địa chủ; chủ đất", "ex": "Many of them were the sons of landowners", "src": "J", "ipa": "/ˈlændəʊnə/"}, {"en": "country matters", "pos": "n phr", "vi": "chuyện đồng quê; việc nông thôn", "ex": "interest in country matters", "src": "J", "ipa": "/ˈkʌntri ˌmætəz/"}, {"en": "revolution", "pos": "n", "vi": "cuộc cách mạng", "ex": "a profound revolution in the way people interacted with nature", "src": "J", "ipa": "/ˌrevəˈluːʃn/"}, {"en": "traditional dependence", "pos": "n phr", "vi": "sự phụ thuộc truyền thống", "ex": "traditional dependence on the teaching of the Greek philosopher", "src": "J", "ipa": "/trəˌdɪʃənl dɪˈpendəns/"}]}, {"id": "sport", "icon": "🎾", "name": "Thể thao & Phát minh", "words": [{"en": "lawn tennis", "pos": "n phr", "vi": "quần vợt sân cỏ", "ex": "It is officially still known as 'lawn tennis'", "src": "T", "ipa": "/ˌlɔːn ˈtenɪs/"}, {"en": "real tennis", "pos": "n phr", "vi": "quần vợt cổ (chơi trong nhà)", "ex": "the older game known as 'real tennis'", "src": "T", "ipa": "/ˈrɪəl ˌtenɪs/"}, {"en": "racquet", "pos": "n", "vi": "vợt", "ex": "Wooden racquets were not invented until much later", "src": "T", "ipa": "/ˈrækɪt/"}, {"en": "handball", "pos": "n", "vi": "bóng ném", "ex": "a basic game of handball", "src": "T", "ipa": "/ˈhændbɔːl/"}, {"en": "serve", "pos": "v", "vi": "giao bóng", "ex": "said as one player would serve to the other", "src": "T", "ipa": "/sɜːv/"}, {"en": "webbing", "pos": "n", "vi": "màng (nối giữa các ngón)", "ex": "a glove with webbing between the fingers", "src": "T", "ipa": "/ˈwebɪŋ/"}, {"en": "paddle", "pos": "n", "vi": "vợt (dạng mái chèo/bóng bàn)", "ex": "a solid paddle, similar to the ones used in table tennis today", "src": "T", "ipa": "/ˈpædl/"}, {"en": "bare hands", "pos": "n phr", "vi": "tay không", "ex": "they found playing with bare hands quite uncomfortable", "src": "T", "ipa": "/ˌbeə ˈhændz/"}, {"en": "squash court", "pos": "n phr", "vi": "sân bóng quần", "ex": "bearing more resemblance to a squash court", "src": "T", "ipa": "/ˈskwɒʃ kɔːt/"}, {"en": "bounce", "pos": "v", "vi": "nảy; làm nảy", "ex": "the ball can be bounced off any of the surfaces", "src": "T", "ipa": "/baʊns/"}, {"en": "slanted", "pos": "adj", "vi": "nghiêng; xiên", "ex": "some of which are slanted at odd angles", "src": "T", "ipa": "/ˈslɑːntɪd/"}, {"en": "odd angles", "pos": "n phr", "vi": "những góc kỳ lạ", "ex": "slanted at odd angles", "src": "T", "ipa": "/ˌɒd ˈæŋɡlz/"}, {"en": "avid", "pos": "adj", "vi": "say mê; nhiệt tình", "ex": "Both kings Henry VII and Henry VIII were avid players", "src": "T", "ipa": "/ˈævɪd/"}, {"en": "diversion", "pos": "n", "vi": "trò tiêu khiển; trò giải trí", "ex": "such a widespread diversion among the aristocracy", "src": "T", "ipa": "/daɪˈvɜːʃn/"}, {"en": "pursuit", "pos": "n", "vi": "thú vui; hoạt động (giải trí)", "ex": "a very popular and sociable open-air pursuit", "src": "T", "ipa": "/pəˈsjuːt/"}, {"en": "open-air", "pos": "adj", "vi": "ngoài trời", "ex": "a very popular and sociable open-air pursuit", "src": "T", "ipa": "/ˌəʊpən ˈeə/"}, {"en": "sociable", "pos": "adj", "vi": "mang tính giao lưu; hòa đồng", "ex": "a very popular and sociable open-air pursuit", "src": "T", "ipa": "/ˈsəʊʃəbl/"}, {"en": "tournament", "pos": "n", "vi": "giải đấu", "ex": "A major tennis tournament took place for the first time in Wimbledon", "src": "T", "ipa": "/ˈtɔːnəmənt/"}, {"en": "organising committee", "pos": "n phr", "vi": "ban tổ chức", "ex": "its organising committee came up with a rectangular court", "src": "T", "ipa": "/ˈɔːɡənaɪzɪŋ kəˌmɪti/"}, {"en": "standardised", "pos": "adj", "vi": "được tiêu chuẩn hóa", "ex": "He also introduced standardised equipment", "src": "T", "ipa": "/ˈstændədaɪzd/"}, {"en": "specification", "pos": "n", "vi": "thông số kỹ thuật; quy cách", "ex": "the specifications for the size of the court", "src": "T", "ipa": "/ˌspesɪfɪˈkeɪʃn/"}, {"en": "rectangular", "pos": "adj", "vi": "hình chữ nhật", "ex": "came up with a rectangular court", "src": "T", "ipa": "/rekˈtæŋɡjələ/"}, {"en": "hourglass", "pos": "n", "vi": "đồng hồ cát", "ex": "his original court had the shape of an hourglass", "src": "T", "ipa": "/ˈaʊəɡlɑːs/"}, {"en": "devise rules", "pos": "v phr", "vi": "đặt ra luật chơi", "ex": "had the idea of devising rules", "src": "T", "form": "devising rules", "ipa": "/dɪˌvaɪz ˈruːlz/"}, {"en": "patent", "pos": "v", "vi": "đăng ký bằng sáng chế", "ex": "which he patented and sold in sets", "src": "T", "ipa": "/ˈpætnt/"}, {"en": "vulcanisation", "pos": "n", "vi": "sự lưu hóa (cao su)", "ex": "Charles Goodyear invented vulcanisation", "src": "T", "ipa": "/ˌvʌlkənaɪˈzeɪʃn/"}, {"en": "rubber", "pos": "n", "vi": "cao su", "ex": "a process that allows rubber to withstand heat and cold", "src": "T", "ipa": "/ˈrʌbə/"}, {"en": "withstand", "pos": "v", "vi": "chịu được; chống chịu", "ex": "allows rubber to withstand heat and cold", "src": "T", "ipa": "/wɪðˈstænd/"}, {"en": "wad", "pos": "n", "vi": "nắm; cục (vật liệu nén)", "ex": "a wad of hair, wool, or cork", "src": "T", "ipa": "/wɒd/"}, {"en": "cork", "pos": "n", "vi": "nút bần; li-e", "ex": "a wad of hair, wool, or cork", "src": "T", "ipa": "/kɔːk/"}]}, {"id": "behav", "icon": "💬", "name": "Hành vi & Cảm xúc", "words": [{"en": "grief", "pos": "n", "vi": "nỗi đau buồn", "ex": "Mother giraffes have displayed signs of grief", "src": "G", "ipa": "/ɡriːf/"}, {"en": "valiantly", "pos": "adv", "vi": "một cách dũng cảm", "ex": "mothers will fight valiantly to keep their young alive", "src": "G", "ipa": "/ˈvæliəntli/"}, {"en": "refuse", "pos": "v", "vi": "từ chối; khước từ", "ex": "refusing food", "src": "G", "form": "refusing", "ipa": "/rɪˈfjuːz/"}, {"en": "in the company of", "pos": "phr", "vi": "cùng với; có ai bầu bạn", "ex": "often in the company of two other adult females", "src": "G", "ipa": "/ɪn ðə ˈkʌmpəni əv/"}, {"en": "rely on each other", "pos": "v phr", "vi": "dựa vào nhau", "ex": "they might rely on each other for clues", "src": "G", "ipa": "/rɪˈlaɪ ɒn ˌiːtʃ ˈʌðə/"}, {"en": "form close friendships", "pos": "v phr", "vi": "hình thành tình bạn thân thiết", "ex": "have been found to form close friendships", "src": "G", "ipa": "/ˌfɔːm ˌkləʊs ˈfrendʃɪps/"}, {"en": "mimic", "pos": "v", "vi": "bắt chước", "ex": "young bulls, when left on their own, mimicking their elders", "src": "G", "ipa": "/ˈmɪmɪk/"}, {"en": "innocent", "pos": "adj", "vi": "vô hại; ngây thơ", "ex": "try to make themselves look small and innocent", "src": "G", "ipa": "/ˈɪnəsnt/"}, {"en": "spontaneous", "pos": "adj", "vi": "tự phát; ngẫu hứng", "ex": "take part in spontaneous collaborations", "src": "H", "ipa": "/spɒnˈteɪniəs/"}, {"en": "collaboration", "pos": "n", "vi": "sự hợp tác; sự cộng tác", "ex": "generous spaces for collaboration", "src": "H", "ipa": "/kəˌlæbəˈreɪʃn/"}, {"en": "foster", "pos": "v", "vi": "thúc đẩy; nuôi dưỡng", "ex": "design elements intended to foster more collaboration", "src": "H", "ipa": "/ˈfɒstə/"}, {"en": "collegial", "pos": "adj", "vi": "thân thiện giữa đồng nghiệp; mang tính hợp tác", "ex": "a space that fosters collegial work", "src": "H", "ipa": "/kəˈliːdʒiəl/"}, {"en": "inviting", "pos": "adj", "vi": "hấp dẫn; mời gọi", "ex": "inviting places to walk", "src": "H", "ipa": "/ɪnˈvaɪtɪŋ/"}, {"en": "take part in", "pos": "v phr", "vi": "tham gia vào", "ex": "people were more likely to take part in spontaneous collaborations", "src": "H", "ipa": "/ˌteɪk ˈpɑːt ɪn/"}, {"en": "enthusiasm", "pos": "n", "vi": "sự nhiệt tình; sự hăng hái", "ex": "fortunate to share my enthusiasm with my friends", "src": "J", "ipa": "/ɪnˈθjuːziæzəm/"}, {"en": "eager", "pos": "adj", "vi": "háo hức; hăm hở", "ex": "I was eager to make the most of this", "src": "J", "ipa": "/ˈiːɡə/"}, {"en": "fortunate", "pos": "adj", "vi": "may mắn", "ex": "was fortunate to share my enthusiasm", "src": "J", "ipa": "/ˈfɔːtʃənət/"}, {"en": "determination", "pos": "n", "vi": "sự quyết tâm", "ex": "the book showed his determination to describe plants accurately", "src": "J", "ipa": "/dɪˌtɜːmɪˈneɪʃn/"}, {"en": "ambition", "pos": "n", "vi": "tham vọng; hoài bão", "ex": "the beginning of a much larger ambition", "src": "J", "ipa": "/æmˈbɪʃn/"}, {"en": "ambitious", "pos": "adj", "vi": "đầy tham vọng", "ex": "This was an ambitious undertaking", "src": "J", "ipa": "/æmˈbɪʃəs/"}, {"en": "admire", "pos": "v", "vi": "ngưỡng mộ", "ex": "the new learning that Ray admired", "src": "J", "ipa": "/ədˈmaɪə/"}, {"en": "stand out", "pos": "phr v", "vi": "nổi bật", "ex": "Ray must have stood out as an unusually bright boy", "src": "J", "form": "stood out", "ipa": "/ˌstænd ˈaʊt/"}, {"en": "devote", "pos": "v", "vi": "cống hiến; dành trọn", "ex": "the interest to which he would devote the rest of his life", "src": "J", "ipa": "/dɪˈvəʊt/"}, {"en": "overlook", "pos": "v", "vi": "bỏ qua; không để ý tới", "ex": "giraffes can be easy to overlook", "src": "G", "ipa": "/ˌəʊvəˈlʊk/"}]}, {"id": "acad", "icon": "📝", "name": "Từ vựng học thuật", "words": [{"en": "estimate", "pos": "v", "vi": "ước tính", "ex": "It is estimated that we spend more than 90 percent of our time inside", "src": "H", "ipa": "/ˈestɪmeɪt/"}, {"en": "significantly", "pos": "adv", "vi": "một cách đáng kể", "ex": "that could boost cognitive performance significantly", "src": "H", "ipa": "/sɪɡˈnɪfɪkəntli/"}, {"en": "boost", "pos": "v", "vi": "tăng cường; thúc đẩy", "ex": "that could boost cognitive performance significantly", "src": "H", "ipa": "/buːst/"}, {"en": "minuscule", "pos": "adj", "vi": "cực kỳ nhỏ; không đáng kể", "ex": "was minuscule compared with the related increase in productivity", "src": "H", "ipa": "/ˈmɪnəskjuːl/"}, {"en": "sophisticated", "pos": "adj", "vi": "tinh vi; hiện đại", "ex": "using sophisticated ventilation", "src": "H", "ipa": "/səˈfɪstɪkeɪtɪd/"}, {"en": "mimic real-life situations", "pos": "v phr", "vi": "mô phỏng tình huống thực tế", "ex": "online scenarios that mimic real-life situations", "src": "H", "ipa": "/ˈmɪmɪk ˌrɪəl ˈlaɪf ˌsɪtʃuˈeɪʃnz/"}, {"en": "remarkable", "pos": "adj", "vi": "đáng chú ý; đáng kinh ngạc", "ex": "The findings are remarkable", "src": "H", "ipa": "/rɪˈmɑːkəbl/"}, {"en": "varied", "pos": "adj", "vi": "đa dạng; khác nhau", "ex": "teams of people with varied backgrounds and expertise", "src": "H", "ipa": "/ˈveərid/"}, {"en": "vision", "pos": "n", "vi": "tầm nhìn", "ex": "captured the university's vision", "src": "H", "ipa": "/ˈvɪʒn/"}, {"en": "capture", "pos": "v", "vi": "thể hiện; nắm bắt", "ex": "a building that captured the university's vision", "src": "H", "ipa": "/ˈkæptʃə/"}, {"en": "profound", "pos": "adj", "vi": "sâu sắc; sâu rộng", "ex": "a profound revolution", "src": "J", "ipa": "/prəˈfaʊnd/"}, {"en": "comprehensive", "pos": "adj", "vi": "toàn diện", "ex": "a more comprehensive investigation of nature", "src": "J", "ipa": "/ˌkɒmprɪˈhensɪv/"}, {"en": "undertaking", "pos": "n", "vi": "công việc (lớn); nhiệm vụ", "ex": "This was an ambitious undertaking", "src": "J", "ipa": "/ˌʌndəˈteɪkɪŋ/"}, {"en": "reliable", "pos": "adj", "vi": "đáng tin cậy", "ex": "a more reliable understanding of nature", "src": "J", "ipa": "/rɪˈlaɪəbl/"}, {"en": "reliance", "pos": "n", "vi": "sự phụ thuộc; sự dựa dẫm", "ex": "rather than reliance on old authorities", "src": "J", "ipa": "/rɪˈlaɪəns/"}, {"en": "roughly", "pos": "adv", "vi": "xấp xỉ; khoảng", "ex": "its neck accounting for roughly a third of its height", "src": "G", "ipa": "/ˈrʌfli/"}, {"en": "proportionally", "pos": "adv", "vi": "theo tỷ lệ; tương ứng", "ex": "proportionally lower than it is in humans", "src": "G", "ipa": "/prəˈpɔːʃənəli/"}, {"en": "modest", "pos": "adj", "vi": "khiêm tốn; vừa phải (về số lượng)", "ex": "the amount of blood pumped into circulation is modest", "src": "G", "ipa": "/ˈmɒdɪst/"}, {"en": "retrieve", "pos": "v", "vi": "lấy lại; thu hồi", "ex": "retrieve it from far below", "src": "G", "ipa": "/rɪˈtriːv/"}, {"en": "extraordinary", "pos": "adj", "vi": "phi thường; đặc biệt", "ex": "a giraffe's extraordinary mouth", "src": "G", "ipa": "/ɪkˈstrɔːdnri/"}, {"en": "graceful", "pos": "adj", "vi": "duyên dáng; uyển chuyển", "ex": "this graceful giant", "src": "G", "ipa": "/ˈɡreɪsfl/"}, {"en": "distinguish", "pos": "v", "vi": "phân biệt", "ex": "to distinguish it from the older game", "src": "T", "ipa": "/dɪˈstɪŋɡwɪʃ/"}, {"en": "modify", "pos": "v", "vi": "sửa đổi; cải biến", "ex": "outdoor courtyards were modified into indoor courts", "src": "T", "form": "modified", "ipa": "/ˈmɒdɪfaɪ/"}, {"en": "promote", "pos": "v", "vi": "thúc đẩy; khuyến khích", "ex": "avid players who promoted the building of courts", "src": "T", "ipa": "/prəˈməʊt/"}, {"en": "essentially", "pos": "adv", "vi": "về cơ bản", "ex": "essentially the same as for the game we know today", "src": "T", "ipa": "/ɪˈsenʃəli/"}, {"en": "ultimately", "pos": "adv", "vi": "rốt cuộc; cuối cùng", "ex": "not all of Wingfield's ideas ultimately survived", "src": "T", "ipa": "/ˈʌltɪmətli/"}, {"en": "increasingly", "pos": "adv", "vi": "ngày càng", "ex": "As it became increasingly fashionable", "src": "T", "ipa": "/ɪnˈkriːsɪŋli/"}]}, {"id": "phrase", "icon": "🔗", "name": "Cụm từ & Liên từ", "words": [{"en": "play a role", "pos": "v phr", "vi": "đóng vai trò", "ex": "can play a surprisingly large role", "src": "H", "form": "play a surprisingly large role", "ipa": "/ˌpleɪ ə ˈrəʊl/"}, {"en": "play a part", "pos": "v phr", "vi": "đóng vai trò; góp phần", "ex": "may also play a part", "src": "H", "ipa": "/ˌpleɪ ə ˈpɑːt/"}, {"en": "pay attention to", "pos": "v phr", "vi": "chú ý đến", "ex": "builders in general have paid little attention to the health aspects", "src": "H", "form": "paid little attention to", "ipa": "/ˌpeɪ əˈtenʃn tə/"}, {"en": "take into account", "pos": "v phr", "vi": "tính đến; cân nhắc", "ex": "should take into account the health and productivity", "src": "H", "ipa": "/ˌteɪk ˌɪntu əˈkaʊnt/"}, {"en": "compared with", "pos": "phr", "vi": "so với", "ex": "was minuscule compared with the related increase", "src": "H", "ipa": "/kəmˈpeəd wɪð/"}, {"en": "a wide range of", "pos": "phr", "vi": "nhiều loại; đa dạng", "ex": "a wide range of indoor air quality factors", "src": "H", "ipa": "/ə ˌwaɪd ˈreɪndʒ əv/"}, {"en": "devoted to", "pos": "adj phr", "vi": "dành riêng cho; chuyên về", "ex": "a US research organization devoted to studying and developing sustainability", "src": "H", "ipa": "/dɪˈvəʊtɪd tə/"}, {"en": "otherwise", "pos": "adv", "vi": "nếu không thì; về các mặt khác", "ex": "buildings that would otherwise meet current building standards", "src": "H", "ipa": "/ˈʌðəwaɪz/"}, {"en": "in turn", "pos": "phr", "vi": "đến lượt nó; từ đó", "ex": "in turn, promoting better health and performance", "src": "H", "ipa": "/ˌɪn ˈtɜːn/"}, {"en": "that said", "pos": "phr", "vi": "dù vậy; tuy nhiên", "ex": "That said, the differences in humidity and lighting", "src": "H", "ipa": "/ˌðæt ˈsed/"}, {"en": "evidenced by", "pos": "phr", "vi": "được chứng minh bởi", "ex": "a shared goal evidenced by the fact", "src": "H", "ipa": "/ˈevɪdənst baɪ/"}, {"en": "the key to success", "pos": "n phr", "vi": "chìa khóa của thành công", "ex": "multidisciplinary collaboration as the key to success", "src": "H", "ipa": "/ðə ˈkiː tə səkˈses/"}, {"en": "be well aware", "pos": "v phr", "vi": "nhận thức rõ", "ex": "was well aware that he lived through", "src": "J", "form": "was well aware", "ipa": "/bi ˌwel əˈweə/"}, {"en": "give way to", "pos": "v phr", "vi": "nhường chỗ cho; bị thay thế bởi", "ex": "had given way to a new philosophy", "src": "J", "form": "given way to", "ipa": "/ˌɡɪv ˈweɪ tə/"}, {"en": "from scratch", "pos": "phr", "vi": "từ đầu; từ con số không", "ex": "he had to start from scratch", "src": "J", "ipa": "/frəm ˈskrætʃ/"}, {"en": "a vast deal of", "pos": "phr", "vi": "rất nhiều", "ex": "saved a vast deal of labour", "src": "J", "ipa": "/ə ˌvɑːst ˈdiːl əv/"}, {"en": "make the most of", "pos": "v phr", "vi": "tận dụng tối đa", "ex": "I was eager to make the most of this", "src": "J", "ipa": "/ˌmeɪk ðə ˈməʊst əv/"}, {"en": "on the basis of", "pos": "phr", "vi": "dựa trên cơ sở", "ex": "on the basis of direct examination", "src": "J", "ipa": "/ɒn ðə ˈbeɪsɪs əv/"}, {"en": "in this respect", "pos": "phr", "vi": "về mặt này; xét ở khía cạnh này", "ex": "In this respect, it reflected the spirit", "src": "J", "ipa": "/ɪn ˌðɪs rɪˈspekt/"}, {"en": "in particular", "pos": "phr", "vi": "đặc biệt là; cụ thể là", "ex": "in particular into a botanist", "src": "J", "ipa": "/ˌɪn pəˈtɪkjələ/"}, {"en": "go on to", "pos": "v phr", "vi": "tiếp tục (làm việc gì tiếp theo)", "ex": "He then went on to pass on the knowledge", "src": "J", "form": "went on to", "ipa": "/ˌɡəʊ ˈɒn tə/"}, {"en": "draw on", "pos": "v phr", "vi": "dựa vào; sử dụng (nguồn tư liệu)", "ex": "no authority on the subject of plants on which to draw", "src": "J", "form": "on which to draw", "ipa": "/ˈdrɔː ɒn/"}, {"en": "shed light on", "pos": "v phr", "vi": "làm sáng tỏ", "ex": "sheds light on both its physiology and its behavior", "src": "G", "form": "sheds light on", "ipa": "/ˌʃed ˈlaɪt ɒn/"}, {"en": "keep track of", "pos": "v phr", "vi": "theo dõi; nắm được", "ex": "helps them to spot lions and keep track of each other", "src": "G", "ipa": "/ˌkiːp ˈtræk əv/"}, {"en": "account for", "pos": "v phr", "vi": "chiếm (tỷ lệ)", "ex": "its neck accounting for roughly a third of its height", "src": "G", "form": "accounting for", "ipa": "/əˈkaʊnt fə/"}, {"en": "come into view", "pos": "v phr", "vi": "xuất hiện trong tầm mắt", "ex": "should a dominant older bull come into view", "src": "G", "ipa": "/ˌkʌm ˌɪntə ˈvjuː/"}, {"en": "make sense", "pos": "v phr", "vi": "hợp lý; có lý", "ex": "it makes sense they might rely on each other", "src": "G", "form": "makes sense", "ipa": "/ˌmeɪk ˈsens/"}, {"en": "moreover", "pos": "adv", "vi": "hơn nữa", "ex": "Moreover, the amount of blood pumped into circulation", "src": "G", "ipa": "/mɔːrˈəʊvə/"}, {"en": "given", "pos": "prep", "vi": "xét đến; với việc", "ex": "Given the greater distance they have to travel", "src": "G", "ipa": "/ˈɡɪvn/"}, {"en": "prior to", "pos": "prep", "vi": "trước (khi)", "ex": "prior to the year 1000", "src": "T", "ipa": "/ˈpraɪə tə/"}, {"en": "aside from", "pos": "prep", "vi": "ngoài; ngoại trừ", "ex": "Aside from these two Arabic words", "src": "T", "ipa": "/əˈsaɪd frəm/"}, {"en": "to the effect of", "pos": "phr", "vi": "với ý nghĩa là; đại ý là", "ex": "something to the effect of 'take this'", "src": "T", "ipa": "/tə ði ɪˈfekt əv/"}, {"en": "take on the name", "pos": "v phr", "vi": "mang tên; lấy tên", "ex": "This game took on the name", "src": "T", "form": "took on the name", "ipa": "/ˌteɪk ˈɒn ðə ˈneɪm/"}, {"en": "catch on", "pos": "phr v", "vi": "trở nên phổ biến; được ưa chuộng", "ex": "a name which never caught on", "src": "T", "form": "caught on", "ipa": "/ˌkætʃ ˈɒn/"}, {"en": "come up with", "pos": "phr v", "vi": "nghĩ ra; đưa ra", "ex": "came up with a rectangular court", "src": "T", "form": "came up with", "ipa": "/ˌkʌm ˈʌp wɪð/"}, {"en": "a handful of", "pos": "phr", "vi": "một số ít; một nhúm", "ex": "Only a handful of such courts remain", "src": "T", "ipa": "/ə ˈhændfʊl əv/"}, {"en": "bear resemblance to", "pos": "v phr", "vi": "giống với; có nét tương đồng với", "ex": "bearing more resemblance to a squash court", "src": "T", "form": "bearing more resemblance to", "ipa": "/ˌbeə rɪˈzembləns tə/"}]}];
+const SOURCES = {H:"Healthy buildings, productive people", J:"John Ray and the Study of Plants", G:"New understanding of giraffes in the wild", T:"The origins of tennis"};
+
+/* ---------- icons ---------- */
+const P={
+  back:'<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
+  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  right:'<path d="m9 18 6-6-6-6"/>',
+  arrowR:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  arrowL:'<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
+  vol:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
+  search:'<circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.3-4.3"/>',
+  home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V13h6v9"/>',
+  shuffle:'<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  checkC:'<circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/>',
+  xC:'<circle cx="12" cy="12" r="9.5"/><path d="m15 9-6 6M9 9l6 6"/>',
+  alert:'<circle cx="12" cy="12" r="9.5"/><path d="M12 8v4.5M12 16h.01"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  cards:'<rect x="3" y="7" width="14" height="14" rx="2.5"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17"/>',
+  checkSq:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  pencil:'<path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
+  keyboard:'<rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"/>',
+  headphones:'<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+  flask:'<path d="M9 3h6"/><path d="M10 3v6L4.6 18.4A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.7-3.1L14 9V3"/><path d="M7.2 15h9.6"/>',
+  heart:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/><path d="M3.5 12h4l1.5-3 3 6 1.5-3h7"/>',
+  paw:'<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.5 17.5 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
+  leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>',
+  building:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+  cap:'<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/>',
+  landmark:'<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/>',
+  ball:'<circle cx="12" cy="12" r="9.5"/><path d="M5.5 5.2a9.5 9.5 0 0 1 0 13.6M18.5 5.2a9.5 9.5 0 0 0 0 13.6"/>',
+  smile:'<circle cx="12" cy="12" r="9.5"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  target:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/>',
+  refresh:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>',
+  bulb:'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  play:'<path d="M6 4l14 8-14 8z"/>',
+  slow:'<circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/>',
+  skip:'<path d="M5 4l10 8-10 8z"/><path d="M19 5v14"/>',
+  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
+};
+const ic=(n,cls="")=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+
+/* ---------- data ---------- */
+const META={
+  sci:{icon:"flask",color:"#4f46e5",dark:"#818cf8",short:"Khoa học & Nghiên cứu"},
+  health:{icon:"heart",color:"#e11d48",dark:"#fb7185",short:"Sức khỏe & Cơ thể"},
+  animal:{icon:"paw",color:"#d97706",dark:"#fbbf24",short:"Động vật & Hoang dã"},
+  nature:{icon:"leaf",color:"#16a34a",dark:"#4ade80",short:"Thiên nhiên & Môi trường"},
+  build:{icon:"building",color:"#0891b2",dark:"#22d3ee",short:"Kiến trúc & Nơi làm việc"},
+  edu:{icon:"cap",color:"#7c3aed",dark:"#a78bfa",short:"Giáo dục & Học thuật"},
+  hist:{icon:"landmark",color:"#b45309",dark:"#fdba74",short:"Lịch sử & Xã hội"},
+  sport:{icon:"ball",color:"#65a30d",dark:"#a3e635",short:"Thể thao & Phát minh"},
+  behav:{icon:"smile",color:"#db2777",dark:"#f472b6",short:"Hành vi & Cảm xúc"},
+  acad:{icon:"book",color:"#2563eb",dark:"#60a5fa",short:"Từ vựng học thuật"},
+  phrase:{icon:"link",color:"#0d9488",dark:"#2dd4bf",short:"Cụm từ & Liên từ"},
+};
+TOPICS.forEach(t=>{Object.assign(t,META[t.id]||{icon:"book",color:"#4f46e5",short:t.name}); t.words.forEach(w=>w.topic=t.id);});
+const ALL=TOPICS.flatMap(t=>t.words);
+const MAIN_TOPICS=TOPICS.slice();
+TOPICS.push({id:"all",name:"Ôn tập tổng hợp",short:"Ôn tập tổng hợp",icon:"target",color:"#4f46e5",dark:"#818cf8",words:ALL});
+TOPICS.push({id:"miss",name:"Từ hay sai",short:"Từ hay sai",icon:"refresh",color:"#dc2626",dark:"#f87171",get words(){return ALL.filter(isMiss);}});
+const topicById=id=>TOPICS.find(t=>t.id===id);
+const MODES=[
+  {id:"list",  name:"Danh sách từ",  desc:"Xem nghĩa, IPA và câu ví dụ", icon:"list"},
+  {id:"flash", name:"Flashcard",     desc:"Lật thẻ để ghi nhớ từ", icon:"cards"},
+  {id:"mc",    name:"Trắc nghiệm",   desc:"Chọn 1 trong 4 đáp án", icon:"checkSq"},
+  {id:"vi",    name:"Điền nghĩa Việt",desc:"Nhìn từ, gõ nghĩa tiếng Việt", icon:"pencil"},
+  {id:"en",    name:"Điền từ Anh",   desc:"Nhìn nghĩa, gõ từ tiếng Anh", icon:"keyboard"},
+  {id:"listen",name:"Nghe & gõ",     desc:"Nghe phát âm, gõ lại chính tả", icon:"headphones"},
+];
+const modeById=id=>MODES.find(m=>m.id===id);
+const QUIZ=["mc","vi","en","listen"];
+
+/* ---------- storage ---------- */
+const KEY="ielts-reading-vocab-v1";
+let store={known:{},miss:{},last:null};
+try{ store=Object.assign(store, JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){}
+const save=()=>{ try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){} };
+const isKnown=w=>!!store.known[w.en];
+const isMiss=w=>!!store.miss[w.en];
+const setKnown=(w,v)=>{ if(v) store.known[w.en]=1; else delete store.known[w.en]; save(); };
+const markResult=(w,ok)=>{ if(ok) delete store.miss[w.en]; else store.miss[w.en]=1; save(); };
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const viAlts=w=>w.vi.split(";").map(s=>s.trim()).filter(Boolean);
+const viShow=w=>viAlts(w).join(", ");
+const isDark=()=>document.documentElement.dataset.theme==="dark";
+const colorOf=t=>isDark()&&t.dark?t.dark:t.color;
+const HOME=()=>isDark()?"#818cf8":"#4f46e5", GRAY=()=>isDark()?"#94a3b8":"#475569";
+const cvars=c=>`--tc:${c};--tc-bg:${c}${isDark()?"24":"1a"}`;
+const tvars=t=>cvars(colorOf(t));
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+function exHTML(w,blank){
+  const target=w.form||w.en, ex=w.ex, i=ex.toLowerCase().indexOf(target.toLowerCase());
+  if(i<0) return esc(ex);
+  const mid=blank?'<span class="blank">________</span>':"<mark>"+esc(ex.substr(i,target.length))+"</mark>";
+  return esc(ex.slice(0,i))+mid+esc(ex.slice(i+target.length));
+}
+function speak(text,rate){
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text); const L=(typeof state!=="undefined"&&state.voice)||"en-GB"; u.lang=L; u.rate=rate||.92;
+  const vs=speechSynthesis.getVoices(), v=vs.find(v=>v.lang.replace("_","-").toLowerCase()===L.toLowerCase())||vs.find(v=>/^en/i.test(v.lang));
+  if(v) u.voice=v;
+  speechSynthesis.speak(u);
+}
+const spk=t=>`<button class="spk" title="Nghe phát âm" aria-label="Nghe phát âm" data-speak="${esc(t)}">${ic("vol")}</button>`;
+
+/* answer checking */
+const stripVN=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D");
+const normVI=s=>s.toLowerCase().normalize("NFC").replace(/\([^)]*\)/g," ").replace(/[.,;:!?"'“”‘’…\/]/g," ").replace(/\s+/g," ").trim();
+const normEN=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[-‐–]/g," ").replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim();
+function dice(a,b){
+  if(a===b) return 1; if(a.length<2||b.length<2) return 0;
+  const m=new Map(); for(let i=0;i<a.length-1;i++){const g=a.substr(i,2);m.set(g,(m.get(g)||0)+1);}
+  let n=0; for(let i=0;i<b.length-1;i++){const g=b.substr(i,2),c=m.get(g); if(c){n++;m.set(g,c-1);}}
+  return 2*n/(a.length+b.length-2);
+}
+function checkVI(w,input){
+  const n=normVI(input); if(!n) return null;
+  const alts=viAlts(w).map(normVI).concat([normVI(w.vi)]);
+  if(alts.includes(n)) return "right";
+  const ns=stripVN(n);
+  if(alts.some(a=>stripVN(a)===ns)) return "close";
+  let best=0;
+  for(const a of alts){ const as=stripVN(a); best=Math.max(best,dice(as,ns)); if(ns.length>=3&&(as.includes(ns)||ns.includes(as))) best=Math.max(best,.8); }
+  return best>=.85?"right":best>=.6?"close":"wrong";
+}
+function checkEN(w,input){
+  const n=normEN(input); if(!n) return null;
+  const s=new Set([w.en]); if(w.form) s.add(w.form); if(/^be /.test(w.en)) s.add(w.en.slice(3));
+  const ans=[...s].map(normEN);
+  if(ans.includes(n)) return "right";
+  return ans.some(a=>dice(a,n)>=.85)?"close":"wrong";
+}
+const hintOf=w=>w.en.split(" ").map(p=>p.split("-").map(x=>x[0]+x.slice(1).replace(/[a-z]/gi,"_")).join("-")).join("  ");
+
+/* ---------- state & routing ---------- */
+const DEFAULTS={scope:"all",count:"20",dir:"en2vi",voice:"en-GB",autoSpeak:true,theme:"auto"};
+let state=Object.assign({view:"home",topic:"sci",mode:"list",search:""},DEFAULTS,store.settings||{});
+const saveSettings=()=>{ store.settings={}; for(const k in DEFAULTS) store.settings[k]=state[k]; save(); };
+const mqDark=matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(){
+  const dark=state.theme==="dark"||(state.theme==="auto"&&mqDark.matches);
+  document.documentElement.dataset.theme=dark?"dark":"light";
+  const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=dark?"#0e1014":"#f6f7f9";
+}
+applyTheme();
+if(mqDark.addEventListener) mqDark.addEventListener("change",()=>{ if(state.theme==="auto"){ applyTheme(); render(); } });
+let session=null, routeKey="";
+const cur=()=>topicById(state.topic);
+function scoped(words){
+  if(state.scope==="unknown") return words.filter(w=>!isKnown(w));
+  if(state.scope==="miss") return words.filter(isMiss);
+  return words;
+}
+function parse(){
+  const p=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
+  const prevTopic=state.topic;
+  if(p[0]==="settings"){ state.view="settings"; routeKey="settings"; window.scrollTo(0,0); return; }
+  if(p[0]==="t"&&topicById(p[1])){
+    state.topic=p[1];
+    if(p[2]&&modeById(p[2])){ state.view="practice"; state.mode=p[2]; store.last={topic:state.topic,mode:state.mode}; save(); }
+    else state.view="topic";
+  } else state.view="home";
+  if(state.topic!==prevTopic) state.search="";
+  const key=state.view+"/"+state.topic+"/"+(state.view==="practice"?state.mode:"");
+  if(key!==routeKey){ session=null; routeKey=key; window.scrollTo(0,0); }
+}
+const go=h=>{ if(location.hash===h){ session=null; render(); } else location.hash=h; };
+
+/* ---------- shell ---------- */
+function navItem(t,href,active){
+  const n=t.words.length, k=t.words.filter(isKnown).length;
+  return `<a class="nav-item ${active?"on":""}" style="${tvars(t)}" href="${href}" data-close-sheet>
+    <span class="ni">${ic(t.icon)}</span><span class="nn">${esc(t.short)}</span><span class="nc">${t.id==="miss"?n:`${k}/${n}`}</span></a>`;
+}
+function renderSide(){
+  const k=ALL.filter(isKnown).length;
+  const act=id=>(state.view==="topic"||state.view==="practice")&&state.topic===id;
+  $("#side").innerHTML=`
+    <a class="brand" href="#/"><span class="logo">${ic("book")}</span><span><b>Từ vựng IELTS</b><small>Reading · ${ALL.length} từ</small></span></a>
+    <div class="side-prog"><div class="row1"><span>Đã thuộc</span><b>${k}/${ALL.length}</b></div><div class="bar-p"><i style="width:${pct(k,ALL.length)}%"></i></div></div>
+    <a class="nav-item ${state.view==="home"?"on":""}" style="${cvars(HOME())}" href="#/"><span class="ni">${ic("home")}</span><span class="nn">Trang chủ</span></a>
+    ${navItem(topicById("all"),"#/t/all",act("all"))}
+    ${navItem(topicById("miss"),"#/t/miss",act("miss"))}
+    <div class="nav-lbl">Chủ đề</div>
+    ${MAIN_TOPICS.map(t=>navItem(t,"#/t/"+t.id,act(t.id))).join("")}
+    <div class="nav-lbl">Khác</div>
+    <a class="nav-item ${state.view==="settings"?"on":""}" style="${cvars(GRAY())}" href="#/settings"><span class="ni">${ic("sliders")}</span><span class="nn">Cài đặt</span></a>
+    <div class="side-foot">Tiến độ và cài đặt được lưu trên trình duyệt này.</div>`;
+}
+function renderSheet(){
+  const href=id=>state.view==="practice"?`#/t/${id}/${state.mode}`:`#/t/${id}`;
+  $("#sheetList").innerHTML=`<a class="nav-item" style="${cvars(HOME())}" href="#/" data-close-sheet><span class="ni">${ic("home")}</span><span class="nn">Trang chủ</span></a>`
+    +navItem(topicById("all"),href("all"),state.topic==="all")
+    +navItem(topicById("miss"),href("miss"),state.topic==="miss")
+    +`<div class="nav-lbl">Chủ đề</div>`+MAIN_TOPICS.map(t=>navItem(t,href(t.id),state.topic===t.id)).join("")
+    +`<div class="nav-lbl">Khác</div><a class="nav-item" style="${cvars(GRAY())}" href="#/settings" data-close-sheet><span class="ni">${ic("sliders")}</span><span class="nn">Cài đặt</span></a>`;
+}
+const openSheet=()=>{ renderSheet(); $("#sheet").classList.add("open"); };
+const closeSheet=()=>$("#sheet").classList.remove("open");
+
+const themeBtn=()=>`<button class="ibtn" data-theme-toggle aria-label="${isDark()?"Chuyển sang giao diện sáng":"Chuyển sang giao diện tối"}" title="${isDark()?"Giao diện sáng":"Giao diện tối"}">${ic(isDark()?"sun":"moon")}</button>`;
+function renderBar(){
+  const t=cur(), k=ALL.filter(isKnown).length;
+  let html="";
+  if(state.view==="home"){
+    html=`<span class="logo only-m">${ic("book")}</span>
+      <div class="bar-title"><b><span class="only-m">Từ vựng IELTS</span><span class="only-d">Tổng quan</span></b><small class="only-m">Reading · ${ALL.length} từ</small></div>
+      <span class="pill">${k}/${ALL.length}<span class="only-d">&nbsp;đã thuộc</span></span>
+      ${themeBtn()}<a class="ibtn only-m" href="#/settings" aria-label="Cài đặt">${ic("sliders")}</a>`;
+  } else if(state.view==="settings"){
+    html=`<button class="ibtn" data-back aria-label="Quay lại">${ic("back")}</button>
+      <div class="bar-title"><b><span>Cài đặt</span></b><small>Áp dụng cho mọi chủ đề và chế độ học</small></div>${themeBtn()}`;
+  } else if(state.view==="topic"){
+    html=`<a class="ibtn" href="#/" aria-label="Về trang chủ">${ic("back")}</a>
+      <button class="bar-title" data-open-sheet><b><span>${esc(t.short)}</span>${ic("down","tchev")}</b><small>${t.words.length} từ · đã thuộc ${t.words.filter(isKnown).length}</small></button>
+      ${themeBtn()}<a class="ibtn only-m" href="#/settings" aria-label="Cài đặt">${ic("sliders")}</a>`;
+  } else {
+    const m=modeById(state.mode);
+    let right="";
+    if(session&&session.words&&session.words.length){
+      if(QUIZ.includes(state.mode)&&session.i<session.words.length) right=`<span class="pill">${session.i+1}/${session.words.length}</span>`;
+      if(state.mode==="flash") right=`<span class="pill">${session.i+1}/${session.words.length}</span>`;
+    }
+    html=`<a class="ibtn" href="#/t/${t.id}" aria-label="Thoát">${ic(QUIZ.includes(state.mode)?"x":"back")}</a>
+      <button class="bar-title" data-open-sheet><b><span>${esc(m.name)}</span></b><small>${esc(t.short)} ${ic("down","tchev")}</small></button>${right}`;
+  }
+  let prog="";
+  if(state.view==="practice"&&QUIZ.includes(state.mode)&&session&&session.words.length) prog=`<div class="qprog"><i style="width:${pct(Math.min(session.i+(session.answered?1:0),session.words.length),session.words.length)}%"></i></div>`;
+  $("#bar").innerHTML=`<div class="bar-in">${html}</div>${prog}`;
+}
+
+/* ---------- home ---------- */
+function ring(p){
+  const r=52,c=2*Math.PI*r;
+  return `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" fill="none" style="stroke:var(--track)" stroke-width="10"/>
+    <circle cx="60" cy="60" r="${r}" fill="none" style="stroke:var(--c);transition:stroke-dashoffset .5s" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}"/></svg>`;
+}
+function renderHome(){
+  const k=ALL.filter(isKnown).length, m=ALL.filter(isMiss).length, p=pct(k,ALL.length);
+  const last=store.last&&topicById(store.last.topic)&&modeById(store.last.mode)?store.last:null;
+  const cta=last?`<a class="btn primary" href="#/t/${last.topic}/${last.mode}">${ic("play")} Tiếp tục: ${esc(modeById(last.mode).name)} · ${esc(topicById(last.topic).short)}</a>`
+               :`<a class="btn primary" href="#/t/${MAIN_TOPICS[0].id}">${ic("play")} Bắt đầu học</a>`;
+  $("#view").innerHTML=`
+  <section class="card hero">
+    <div>
+      <h1>Học từ vựng từ 4 bài đọc IELTS</h1>
+      <p>${ALL.length} từ và cụm từ trích nguyên văn từ bài đọc, chia thành ${MAIN_TOPICS.length} chủ đề. Mỗi từ có IPA, nghĩa và câu ví dụ trong bài.</p>
+      <div class="actions">${cta}
+        <a class="btn" href="#/t/all">${ic("target")} Ôn tổng hợp</a>
+        ${m?`<a class="btn" href="#/t/miss">${ic("refresh")} Ôn ${m} từ hay sai</a>`:""}
+      </div>
+    </div>
+    <div class="hstat">
+      <div class="ring">${ring(p)}<div class="ring-txt"><b>${p}%</b><span>đã thuộc</span></div></div>
+      <div class="stats">
+        <div><span class="dot" style="background:var(--c)"></span><b>${k}</b> từ đã thuộc</div>
+        <div><span class="dot" style="background:#e5484d"></span><b>${m}</b> từ hay sai</div>
+        <div><span class="dot" style="background:var(--line2)"></span><b>${ALL.length-k}</b> từ chưa thuộc</div>
+      </div>
+    </div>
+  </section>
+  <div class="sec">Chủ đề</div>
+  <div class="tgrid">${MAIN_TOPICS.map(t=>{
+    const n=t.words.length, kk=t.words.filter(isKnown).length;
+    return `<a class="card tcard" style="${tvars(t)}" href="#/t/${t.id}">
+      <span class="ticon">${ic(t.icon)}</span>
+      <span class="tname">${esc(t.name)}</span>
+      <span class="tfoot"><span class="bar-p"><i style="width:${pct(kk,n)}%"></i></span><span>${kk}/${n}</span></span></a>`;}).join("")}
+  </div>
+  <div class="foot">Nguồn: ${Object.values(SOURCES).map(esc).join(" · ")}.<br>Tiến độ học được lưu tự động trên trình duyệt này. <a class="linkbtn" href="#/settings">Cài đặt</a></div>`;
+}
+
+/* ---------- topic ---------- */
+function seg(name,opts,val){
+  return `<div class="seg">${opts.map(([v,l,n])=>`<button class="${val===v?"on":""}" data-${name}="${v}">${l}${n!==undefined?`<span class="n">${n}</span>`:""}</button>`).join("")}</div>`;
+}
+function scopeSeg(t){
+  return seg("scope",[["all","Tất cả",t.words.length],["unknown","Chưa thuộc",t.words.filter(w=>!isKnown(w)).length],["miss","Hay sai",t.words.filter(isMiss).length]],state.scope);
+}
+const SCOPE_TXT={all:"Tất cả các từ",unknown:"Chỉ từ chưa thuộc",miss:"Chỉ từ hay sai"};
+function settingsSummary(){
+  return `${SCOPE_TXT[state.scope]} · ${state.count==="all"?"tất cả câu":state.count+" câu"}/lượt · trắc nghiệm ${state.dir==="en2vi"?"Anh → Việt":"Việt → Anh"}`;
+}
+function modeCard(m,t){
+  return `<a class="card mcard" href="#/t/${t.id}/${m.id}"><span class="micon">${ic(m.icon)}</span><span class="mtext"><b>${m.name}</b><small>${m.desc}</small></span>${ic("right","chev")}</a>`;
+}
+function renderTopic(){
+  const t=cur(), n=t.words.length, k=t.words.filter(isKnown).length, m=t.words.filter(isMiss).length;
+  $("#view").innerHTML=`
+  <section class="card thead" style="${tvars(t)}">
+    <span class="ticon lg">${ic(t.icon)}</span>
+    <div class="grow"><h1>${esc(t.name)}</h1><p>${t.id==="miss"?(n?`${n} từ bạn từng trả lời sai. Trả lời đúng thì từ sẽ tự rời khỏi danh sách.`:"Chưa có từ nào. Từ bạn trả lời sai khi luyện tập sẽ xuất hiện ở đây."):`${n} từ · đã thuộc ${k} · hay sai ${m}`}</p><div class="bar-p"><i style="width:${pct(k,n)}%"></i></div></div>
+  </section>
+  <div class="sec"><span>Học</span></div>
+  <div class="mgrid">${MODES.slice(0,2).map(x=>modeCard(x,t)).join("")}</div>
+  <div class="sec"><span>Luyện tập</span></div>
+  <div class="mgrid">${MODES.slice(2).map(x=>modeCard(x,t)).join("")}</div>
+  <a class="optsum" href="#/settings">${ic("sliders")}<span>${settingsSummary()}</span><b>Đổi</b></a>`;
+}
+
+/* ---------- settings ---------- */
+function renderSettings(){
+  const unk=ALL.filter(w=>!isKnown(w)).length, ms=ALL.filter(isMiss).length;
+  const row=(title,desc,ctrl)=>`<div class="srow"><div class="stext"><b>${title}</b><small>${desc}</small></div><div class="sctrl">${ctrl}</div></div>`;
+  const tog=(on)=>`<div class="seg"><button class="${on?"on":""}" data-auto="on">Bật</button><button class="${on?"":"on"}" data-auto="off">Tắt</button></div>`;
+  $("#view").innerHTML=`<div class="settings">
+  <div class="sec" style="margin-top:4px"><span>Học và luyện tập</span></div>
+  <div class="card sgroup">
+    ${row("Học những từ","Áp dụng cho danh sách từ, flashcard và mọi bài luyện tập.",seg("scope",[["all","Tất cả",ALL.length],["unknown","Chưa thuộc",unk],["miss","Hay sai",ms]],state.scope))}
+    ${row("Số câu mỗi lượt","Số câu hỏi trong một lượt trắc nghiệm, điền từ hoặc nghe và gõ.",seg("count",[["10","10"],["20","20"],["all","Tất cả"]],state.count))}
+    ${row("Chiều trắc nghiệm","Anh → Việt: cho từ, chọn nghĩa. Việt → Anh: cho nghĩa, chọn từ.",seg("dir",[["en2vi","Anh → Việt"],["vi2en","Việt → Anh"]],state.dir))}
+  </div>
+  <div class="sec"><span>Giao diện</span></div>
+  <div class="card sgroup">
+    ${row("Chế độ màu","Theo hệ thống: tự đổi sáng hoặc tối theo cài đặt của điện thoại, máy tính.",`<div class="seg">${[["light","sun","Sáng"],["dark","moon","Tối"],["auto","monitor","Theo hệ thống"]].map(([v,i,l])=>`<button class="${state.theme===v?"on":""}" data-theme-set="${v}"><span class="segi">${ic(i)}</span>${l}</button>`).join("")}</div>`)}
+  </div>
+  <div class="sec"><span>Phát âm</span></div>
+  <div class="card sgroup">
+    ${row("Giọng đọc","Giọng dùng khi bấm nghe và trong chế độ Nghe và gõ. Phiên âm IPA luôn theo giọng Anh-Anh.",seg("voice",[["en-GB","Anh-Anh"],["en-US","Anh-Mỹ"]],state.voice))}
+    ${row("Tự đọc từ khi chọn đáp án","Trong trắc nghiệm Anh → Việt, đọc to từ ngay sau khi bạn chọn.",tog(state.autoSpeak))}
+  </div>
+  <div class="sec"><span>Dữ liệu</span></div>
+  <div class="card sgroup">
+    ${row("Xoá tiến độ","Xoá danh sách từ đã thuộc và từ hay sai trên trình duyệt này. Không hoàn tác được.",`<button class="btn sm danger" data-reset>${ic("trash")} Xoá tiến độ</button>`)}
+  </div>
+  <p class="snote">Tất cả lựa chọn được lưu tự động trên trình duyệt này.</p>
+  </div>`;
+}
+
+/* ---------- list ---------- */
+function renderList(){
+  const t=cur(), q=state.search.trim().toLowerCase();
+  let words=scoped(t.words);
+  if(q) words=words.filter(w=>w.en.toLowerCase().includes(q)||w.vi.toLowerCase().includes(q)||stripVN(w.vi.toLowerCase()).includes(stripVN(q)));
+  $("#view").innerHTML=`<div class="toolbar"><label class="search">${ic("search")}<input class="input" id="search" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt" value="${esc(state.search)}" autocomplete="off"></label></div>${scopeNote()}
+  <div id="listBody">${listBody(words)}</div>`;
+  const s=$("#search");
+  s.oninput=()=>{ state.search=s.value; const q2=s.value.trim().toLowerCase();
+    const ws=scoped(t.words).filter(w=>!q2||w.en.toLowerCase().includes(q2)||w.vi.toLowerCase().includes(q2)||stripVN(w.vi.toLowerCase()).includes(stripVN(q2)));
+    $("#listBody").innerHTML=listBody(ws); };
+}
+function scopeNote(){
+  return state.scope==="all"?"":`<a class="optsum slim" href="#/settings">${ic("sliders")}<span>Đang hiện: ${SCOPE_TXT[state.scope].toLowerCase()}</span><b>Đổi</b></a>`;
+}
+function listBody(words){
+  if(!words.length) return `<div class="empty">Không có từ nào phù hợp.</div>`;
+  return `<div class="grid">${words.map(w=>`
+    <div class="card wcard ${isKnown(w)?"known":""}">
+      <div class="wtop"><span class="wen">${esc(w.en)}</span><span class="pos">${esc(w.pos)}</span>${spk(w.en)}</div>
+      <div class="ipa">${esc(w.ipa)}</div>
+      ${w.form?`<div class="wform">Dạng trong bài: <b>${esc(w.form)}</b></div>`:""}
+      <div class="wvi">${esc(viShow(w))}</div>
+      <div class="wex">“${exHTML(w)}”</div>
+      <div class="wfoot"><span class="src">${ic("file")}<span>${esc(SOURCES[w.src])}</span></span>
+        <button class="kbtn ${isKnown(w)?"on":""}" data-known="${esc(w.en)}">${ic("check")}${isKnown(w)?"Đã thuộc":"Đánh dấu thuộc"}</button></div>
+    </div>`).join("")}</div>`;
+}
+
+/* ---------- flashcards ---------- */
+function renderFlash(){
+  if(!session||session.type!=="flash") session={type:"flash",words:scoped(cur().words),i:0,flip:false};
+  const s=session, t=cur();
+  const tools=`${scopeNote()}<div class="toolbar" style="justify-content:center"><button class="btn sm" id="fShuffle">${ic("shuffle")} Trộn thẻ</button></div>`;
+  if(!s.words.length){ $("#view").innerHTML=tools+emptyState(); return; }
+  const w=s.words[s.i];
+  $("#view").innerHTML=tools+`<div class="flash">
+    <div class="fcard ${s.flip?"flip":""}" id="fcard"><div class="fin">
+      <div class="card face front"><div class="big">${esc(w.en)}</div><div class="ipa">${esc(w.ipa)}</div><div style="display:flex;gap:6px;align-items:center"><span class="pos">${esc(w.pos)}</span>${spk(w.en)}</div>
+        <div class="hint"><span class="tap-key">Bấm vào thẻ hoặc nhấn Space để lật</span><span class="tap-touch">Chạm để lật · vuốt để chuyển thẻ</span></div></div>
+      <div class="card face back"><div class="mid">${esc(viShow(w))}</div><div class="wex">“${exHTML(w)}”</div><div class="src">${ic("file")}<span>${esc(SOURCES[w.src])}</span></div></div>
+    </div></div>
+    <div class="fnav">
+      <button class="btn" id="fPrev" ${s.i===0?"disabled":""} aria-label="Thẻ trước">${ic("arrowL")}</button>
+      <button class="btn ${isKnown(w)?"good":""}" data-known="${esc(w.en)}">${ic("check")} ${isKnown(w)?"Đã thuộc":"Đánh dấu thuộc"}</button>
+      <button class="btn primary" id="fNext" ${s.i===s.words.length-1?"disabled":""} aria-label="Thẻ sau">${ic("arrowR")}</button>
+    </div>
+    <p class="kbd" style="text-align:center;margin-top:14px"><kbd>Space</kbd> lật thẻ · <kbd>←</kbd> <kbd>→</kbd> chuyển thẻ · <kbd>K</kbd> đánh dấu thuộc</p>
+  </div>`;
+  const fc=$("#fcard"); let tx=null,ty=null,swiped=false;
+  const move=d=>{ const j=s.i+d; if(j>=0&&j<s.words.length){ s.i=j; s.flip=false; render(); } };
+  fc.onclick=e=>{ if(swiped){swiped=false;return;} if(e.target.closest("[data-speak]")) return; s.flip=!s.flip; fc.classList.toggle("flip",s.flip); };
+  fc.addEventListener("touchstart",e=>{ tx=e.touches[0].clientX; ty=e.touches[0].clientY; swiped=false; },{passive:true});
+  fc.addEventListener("touchend",e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){ swiped=true; setTimeout(()=>swiped=false,400); move(dx<0?1:-1); } });
+  $("#fPrev").onclick=()=>move(-1);
+  $("#fNext").onclick=()=>move(1);
+  $("#fShuffle").onclick=()=>{ s.words=shuffle(s.words); s.i=0; s.flip=false; render(); };
+}
+function emptyState(){
+  const label={unknown:"Chưa thuộc",miss:"Hay sai"}[state.scope];
+  if(state.topic==="miss"&&!cur().words.length) return `<div class="empty">Chưa có từ nào hay sai. Hãy luyện tập vài chủ đề trước nhé.<br><a class="btn" href="#/">Về trang chủ</a></div>`;
+  return `<div class="empty">${label?`Cài đặt đang chọn “${label}” nhưng chủ đề này không có từ nào như vậy.`:"Không có từ nào."}
+    ${label?`<br><a class="btn" href="#/settings">${ic("sliders")} Đổi trong Cài đặt</a>`:""}</div>`;
+}
+
+/* ---------- quiz ---------- */
+function newQuiz(words){
+  let pool=words||shuffle(scoped(cur().words));
+  if(!words&&state.count!=="all") pool=pool.slice(0,+state.count);
+  session={type:state.mode,words:pool,i:0,right:0,wrongList:[],answered:false,result:null,input:"",hint:false,opts:null,dir:state.dir};
+}
+function makeOpts(w){
+  const t=topicById(w.topic), disp=x=>session.dir==="en2vi"?viShow(x):x.en, g=p=>p.split(" ")[0];
+  const cand=[...shuffle(t.words.filter(x=>x!==w&&g(x.pos)===g(w.pos))),...shuffle(t.words.filter(x=>x!==w)),...shuffle(ALL.filter(x=>x!==w))];
+  const seen=new Set([disp(w)]), out=[w];
+  for(const c of cand){ if(out.length>=4) break; const d=disp(c); if(!seen.has(d)){seen.add(d);out.push(c);} }
+  return shuffle(out);
+}
+function renderQuiz(){
+  if(!session||session.type!==state.mode){ newQuiz(); renderBar(); }
+  const s=session;
+  let top=state.mode==="listen"&&!("speechSynthesis" in window)?`<div class="warn">Trình duyệt này không đọc được phát âm. Hãy mở trang bằng Chrome, Safari hoặc Edge để dùng chế độ Nghe & gõ.</div>`:"";
+  if(!s.words.length){ $("#view").innerHTML=top+emptyState(); return; }
+  if(s.i>=s.words.length) return renderSummary();
+  const w=s.words[s.i];
+  let b=`<div class="quiz">${top}
+    <div class="qmeta"><span>${esc(modeById(s.type).name)}${s.type==="mc"?` · ${s.dir==="en2vi"?"Anh → Việt":"Việt → Anh"}`:""}</span>
+      <span class="score"><span class="g">${ic("checkC")}${s.right}</span><span class="r">${ic("xC")}${s.wrongList.length}</span></span></div>
+    <div class="card qcard">`;
+  const ansRow=(ph,extra="")=>`<div class="answer"><input class="input" id="ans" placeholder="${ph}" autocomplete="off" ${extra} value="${esc(s.input)}" ${s.answered?"disabled":""}>
+      ${s.answered?"":`<button class="btn primary" id="check">Kiểm tra</button>`}</div>`;
+  const enInput='autocapitalize="off" autocorrect="off" spellcheck="false"';
+  if(s.type==="mc"){
+    if(!s.opts) s.opts=makeOpts(w);
+    b+=s.dir==="en2vi"
+      ?`<div class="qlabel">Chọn nghĩa đúng của</div><div class="qword">${esc(w.en)} <span class="pos">${esc(w.pos)}</span>${spk(w.en)}</div><div class="ipa">${esc(w.ipa)}</div>`
+      :`<div class="qlabel">Chọn từ tiếng Anh có nghĩa</div><div class="qword vi">${esc(viShow(w))} <span class="pos">${esc(w.pos)}</span></div>`;
+    b+=`<div class="opts">${s.opts.map((o,i)=>{ let c=""; if(s.answered){ if(o===w) c="right"; else if(o===s.picked) c="wrong"; }
+      return `<button class="opt ${c}" data-opt="${i}" ${s.answered?"disabled":""}><span class="k">${i+1}</span><span>${esc(s.dir==="en2vi"?viShow(o):o.en)}</span></button>`; }).join("")}</div>`;
+    if(s.answered) b+=feedback(w,"mc");
+  }
+  if(s.type==="vi"){
+    b+=`<div class="qlabel">Gõ nghĩa tiếng Việt của</div><div class="qword">${esc(w.en)} <span class="pos">${esc(w.pos)}</span>${spk(w.en)}</div><div class="ipa">${esc(w.ipa)}</div>
+      <div class="qex">“${exHTML(w)}”</div>${ansRow("Nhập nghĩa tiếng Việt")}`;
+    if(!s.answered) b+=`<div class="helpers"><button class="btn ghost sm" id="giveup">${ic("eye")} Xem đáp án</button></div>`;
+    else b+=feedback(w,"vi");
+  }
+  if(s.type==="en"){
+    b+=`<div class="qlabel">Gõ từ hoặc cụm từ tiếng Anh có nghĩa</div><div class="qword vi">${esc(viShow(w))} <span class="pos">${esc(w.pos)}</span></div>
+      <div class="qex">“${exHTML(w,true)}”</div>
+      ${s.hint&&!s.answered?`<div class="hint-txt">${esc(hintOf(w))}</div>`:""}${ansRow("Nhập từ tiếng Anh",enInput)}`;
+    if(!s.answered) b+=`<div class="helpers">${s.hint?"":`<button class="btn ghost sm" id="hint">${ic("bulb")} Gợi ý chữ cái đầu</button>`}<button class="btn ghost sm" id="giveup">${ic("eye")} Xem đáp án</button></div>`;
+    else b+=feedback(w,"en");
+  }
+  if(s.type==="listen"){
+    b+=`<div class="qlabel" style="text-align:center">Nghe rồi gõ lại chính xác từ hoặc cụm từ</div>
+      <div class="listen"><button class="play" id="play" aria-label="Nghe lại">${ic("vol")}</button>
+        <button class="btn sm" id="slow">${ic("slow")} Nghe chậm</button>
+        ${s.showVi&&!s.answered?`<div class="listen-vi">${esc(viShow(w))} <span class="pos">${esc(w.pos)}</span></div>`:""}
+        ${s.hint&&!s.answered?`<div class="hint-txt">${esc(hintOf(w))}</div>`:""}</div>
+      ${ansRow("Gõ từ bạn nghe được",enInput)}`;
+    if(!s.answered) b+=`<div class="helpers">${s.showVi?"":`<button class="btn ghost sm" id="showvi">${ic("book")} Xem nghĩa</button>`}${s.hint?"":`<button class="btn ghost sm" id="hint">${ic("bulb")} Gợi ý</button>`}<button class="btn ghost sm" id="giveup">${ic("eye")} Xem đáp án</button></div>`;
+    else b+=feedback(w,"listen");
+  }
+  const kb=(s.type==="mc"?"<kbd>1</kbd>–<kbd>4</kbd> chọn · ":"")+(s.type==="listen"?"<kbd>↑</kbd> nghe lại · <kbd>↓</kbd> nghe chậm · ":"")+`<kbd>Enter</kbd> ${s.answered?"câu tiếp":"kiểm tra"} · <kbd>Esc</kbd> thoát`;
+  b+=`</div><div class="next"><span class="kbd">${kb}</span>
+    ${s.answered?`<button class="btn primary" id="next">${s.i===s.words.length-1?"Xem kết quả":"Câu tiếp"} ${ic("arrowR")}</button>`:`<button class="btn ghost" id="skip">Bỏ qua ${ic("skip")}</button>`}</div></div>`;
+  $("#view").innerHTML=b;
+
+  const ans=$("#ans");
+  if(ans&&!s.answered){ ans.focus({preventScroll:true}); ans.oninput=()=>s.input=ans.value; }
+  const on=(id,f)=>{ const el=$(id); if(el) el.onclick=f; };
+  on("#check",submitTyped);
+  on("#giveup",()=>finish(w,"wrong"));
+  on("#skip",()=>finish(w,"wrong"));
+  on("#hint",()=>{ s.hint=true; render(); });
+  on("#showvi",()=>{ s.showVi=true; render(); });
+  on("#play",()=>{ speak(w.en); if(ans&&!s.answered) ans.focus(); });
+  on("#slow",()=>{ speak(w.en,.6); if(ans&&!s.answered) ans.focus(); });
+  on("#override",()=>{ const ok=!s.counted;
+    if(ok){ s.right++; s.wrongList=s.wrongList.filter(x=>x!==w); } else { s.right--; s.wrongList.push(w); }
+    s.counted=ok; s.result=ok?"right":"wrong"; s.overridden=true; markResult(w,ok); render(); });
+  if(s.type==="listen"&&!s.answered&&s.spokenFor!==s.i){ s.spokenFor=s.i; setTimeout(()=>speak(w.en),250); }
+  const nx=$("#next"); if(nx){ nx.onclick=nextQ; nx.focus({preventScroll:true}); nx.scrollIntoView({block:"nearest",behavior:"smooth"}); }
+}
+function feedback(w,kind){
+  const s=session;
+  const closeTxt={vi:"Gần đúng – được tính là đúng",en:"Gần đúng (sai chính tả nhẹ) – được tính là đúng",listen:"Gần đúng nhưng sai chính tả – tính là sai"}[kind];
+  const head={right:[ic("checkC"),"Chính xác!"],close:[ic("alert"),closeTxt],wrong:[ic("xC"),"Chưa đúng"]}[s.result];
+  const typed=kind==="listen"&&s.result!=="right"&&s.input.trim()?`<div>Bạn gõ: <span class="typed">${esc(s.input.trim())}</span></div>`:"";
+  const ov=kind!=="mc"&&s.input.trim()&&!s.overridden?`<button class="ov" id="override">${s.counted?"Tính câu này là sai":"Thật ra mình đúng – tính là đúng"}</button>`:"";
+  return `<div class="fb ${s.result}"><div class="t">${head[0]}${head[1]}</div>${typed}
+    <div><b>${esc(w.en)}</b> <span class="ipa">${esc(w.ipa)}</span>${w.form?` <span style="opacity:.75">(trong bài: ${esc(w.form)})</span>`:""} · ${esc(viShow(w))}</div>
+    <div class="ex">“${exHTML(w)}”</div>${ov}</div>`;
+}
+function finish(w,result){
+  const s=session; if(s.answered) return;
+  s.answered=true; s.result=result;
+  const ok=result==="right"||(result==="close"&&s.type!=="listen");
+  s.counted=ok; if(ok) s.right++; else s.wrongList.push(w);
+  markResult(w,ok); render();
+}
+function submitTyped(){
+  const s=session, w=s.words[s.i], v=$("#ans").value; s.input=v;
+  const r=s.type==="vi"?checkVI(w,v):checkEN(w,v);
+  if(r===null){ $("#ans").focus(); return; }
+  finish(w,r);
+}
+function pickOpt(i){
+  const s=session; if(!s||s.answered||!s.opts||!s.opts[i]) return;
+  const w=s.words[s.i]; s.picked=s.opts[i];
+  if(s.dir==="en2vi"&&state.autoSpeak) speak(w.en);
+  finish(w,s.opts[i]===w?"right":"wrong");
+}
+function nextQ(){
+  Object.assign(session,{answered:false,result:null,input:"",hint:false,opts:null,picked:null,overridden:false,showVi:false,counted:false});
+  session.i++; render(); window.scrollTo({top:0});
+}
+function renderSummary(){
+  const s=session, n=s.words.length, p=pct(s.right,n);
+  const em=p>=90?"🏆":p>=70?"🎉":p>=50?"💪":"📘";
+  const msg=p>=90?"Xuất sắc!":p>=70?"Làm tốt lắm!":p>=50?"Khá ổn, cố thêm chút nữa nhé!":"Ôn lại thêm một chút, bạn sẽ tiến bộ nhanh thôi!";
+  $("#view").innerHTML=`<div class="quiz"><div class="card summary"><div class="em">${em}</div>
+    <div class="big">${s.right}/${n} · ${p}%</div><div style="color:var(--ink2)">${msg}</div>
+    ${s.wrongList.length?`<ul>${s.wrongList.map(w=>`<li><b>${esc(w.en)}</b> <span class="ipa">${esc(w.ipa)}</span> · ${esc(viShow(w))}</li>`).join("")}</ul>`:`<p style="color:var(--ink2)">Không sai câu nào.</p>`}
+    <div class="actions">${s.wrongList.length?`<button class="btn primary" id="redoWrong">${ic("refresh")} Làm lại câu sai</button>`:""}
+      <button class="btn" id="redo">Làm lượt mới</button><a class="btn ghost" href="#/t/${cur().id}">Về chủ đề</a></div>
+  </div></div>`;
+  const rw=$("#redoWrong"); if(rw) rw.onclick=()=>{ newQuiz(shuffle(s.wrongList)); render(); window.scrollTo({top:0}); };
+  $("#redo").onclick=()=>{ newQuiz(); render(); window.scrollTo({top:0}); };
+}
+
+/* ---------- render & events ---------- */
+function render(){
+  const t=cur();
+  const col=state.view==="home"||state.view==="settings"?HOME():colorOf(t);
+  document.body.style.setProperty("--c",col); document.body.style.setProperty("--ct",col+(isDark()?"24":"1a"));
+  renderSide();
+  if(state.view==="home") renderHome();
+  else if(state.view==="topic") renderTopic();
+  else if(state.view==="settings") renderSettings();
+  else if(state.mode==="list") renderList();
+  else if(state.mode==="flash") renderFlash();
+  else renderQuiz();
+  renderBar();
+}
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-speak],[data-opt],[data-scope],[data-count],[data-dir],[data-voice],[data-auto],[data-theme-set],[data-theme-toggle],[data-known],[data-open-sheet],[data-close-sheet],[data-back],[data-reset]");
+  if(!el){ if(e.target.id==="sheet") closeSheet(); return; }
+  const d=el.dataset;
+  if(d.speak!==undefined){ e.stopPropagation(); speak(d.speak); return; }
+  if(d.opt!==undefined){ pickOpt(+d.opt); return; }
+  if(d.openSheet!==undefined){ if(matchMedia("(max-width:999px)").matches) openSheet(); return; }
+  if(d.closeSheet!==undefined){ closeSheet(); return; }
+  if(d.back!==undefined){ goBack(); return; }
+  if(d.themeSet||d.themeToggle!==undefined){ state.theme=d.themeSet||(isDark()?"light":"dark"); saveSettings(); applyTheme(); render(); return; }
+  if(d.reset!==undefined){ if(confirm("Xoá toàn bộ tiến độ (từ đã thuộc, từ hay sai)?")){ store={known:{},miss:{},last:null}; save(); session=null; render(); } return; }
+  if(d.scope||d.count||d.dir||d.voice||d.auto){
+    if(d.scope) state.scope=d.scope; if(d.count) state.count=d.count; if(d.dir) state.dir=d.dir;
+    if(d.voice){ state.voice=d.voice; saveSettings(); speak("Hello, this is a sample"); }
+    if(d.auto) state.autoSpeak=d.auto==="on";
+    saveSettings(); session=null; }
+  else if(d.known){ const w=ALL.find(x=>x.en===d.known); setKnown(w,!isKnown(w));
+    if(state.view==="practice"&&state.mode==="list"){ const y=scrollY; render(); scrollTo(0,y); return; } }
+  render();
+});
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  const typing=e.target.tagName==="INPUT";
+  if(e.key==="Escape"){ if($("#sheet").classList.contains("open")){ closeSheet(); return; }
+    if(state.view==="settings"&&!typing){ goBack(); return; }
+    if(state.view==="practice"&&QUIZ.concat("flash").includes(state.mode)){ go("#/t/"+state.topic); return; } }
+  if(state.view!=="practice"||!session) return;
+  if(state.mode==="flash"&&session.words.length&&!typing){
+    if(e.key===" "){ e.preventDefault(); $("#fcard").click(); }
+    else if(e.key==="ArrowRight") $("#fNext").click();
+    else if(e.key==="ArrowLeft") $("#fPrev").click();
+    else if(e.key.toLowerCase()==="k"){ const w=session.words[session.i]; setKnown(w,!isKnown(w)); render(); }
+    return;
+  }
+  if(QUIZ.includes(state.mode)&&session.i<session.words.length){
+    if(state.mode==="listen"&&(e.key==="ArrowUp"||e.key==="ArrowDown")){ e.preventDefault(); speak(session.words[session.i].en,e.key==="ArrowDown"?.6:undefined); return; }
+    if(e.key==="Enter"){ e.preventDefault(); if(session.answered) nextQ(); else if(typing) submitTyped(); }
+    else if(state.mode==="mc"&&!typing&&/^[1-4]$/.test(e.key)) pickOpt(+e.key-1);
+  }
+});
+let lastNonSettings="#/";
+function goBack(){ location.hash=lastNonSettings; }
+window.addEventListener("hashchange",()=>{ closeSheet(); parse(); if(state.view!=="settings") lastNonSettings=location.hash||"#/"; render(); });
+document.querySelector("[data-close-sheet].ibtn").innerHTML=ic("x");
+if("speechSynthesis" in window) speechSynthesis.getVoices();
+parse(); if(state.view!=="settings") lastNonSettings=location.hash||"#/"; render();
+</script>
+</body>
+</html>
