@@ -2,3 +2,4 @@
 # Bài đọc gốc chỉ dùng để soạn từ vựng, không cần cho trang web
 *.md
 !README.md
+.claude/

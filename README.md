@@ -1,10 +1,19 @@
 # Từ vựng IELTS Reading
 
-Trang học 299 từ và cụm từ trích nguyên văn từ 4 bài đọc IELTS, chia theo 11 chủ đề.
+Trang học 299 từ và cụm từ trích nguyên văn từ 4 bài đọc IELTS, chia theo 11 chủ đề và theo từng bài đọc.
 
-- Có IPA, nghĩa tiếng Việt và câu ví dụ trong bài cho từng từ
-- 6 chế độ học: danh sách từ, flashcard, trắc nghiệm, điền nghĩa Việt, điền từ Anh, nghe và gõ
-- Giao diện sáng/tối, dùng tốt trên điện thoại và máy tính
-- Tiến độ và cài đặt lưu trên trình duyệt (localStorage)
+- IPA, nghĩa tiếng Việt, câu đầy đủ trong bài và từ đồng nghĩa trong bộ từ
+- 7 chế độ: danh sách từ, flashcard (Nhớ/Chưa nhớ), trộn dạng bài, trắc nghiệm, điền nghĩa Việt, điền từ Anh, nghe và gõ
+- Ôn tập ngắt quãng (“Ôn hôm nay”), tự đánh dấu đã thuộc sau 3 lần đúng liên tiếp, mục tiêu mỗi ngày và chuỗi ngày học
+- Sao lưu và khôi phục tiến độ bằng file hoặc mã, giao diện sáng/tối
+- Cài được lên màn hình chính như một app và dùng khi không có mạng (PWA)
 
-Toàn bộ trang nằm trong một file `index.html`, không cần build. Deploy lên Vercel bằng cách import repo này (Framework Preset: **Other**).
+Trang là web tĩnh, không cần build:
+
+| File | Vai trò |
+|---|---|
+| `index.html` | Toàn bộ giao diện, dữ liệu từ vựng và logic |
+| `manifest.webmanifest`, `icons/` | Thông tin để cài như app |
+| `sw.js` | Lưu bộ nhớ đệm để mở được khi không có mạng |
+
+Deploy lên Vercel bằng cách import repo này (Framework Preset: **Other**, không cần Build Command).
