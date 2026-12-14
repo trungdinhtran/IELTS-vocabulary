@@ -1,6 +1,6 @@
 # Từ vựng IELTS Reading
 
-Trang học 299 từ và cụm từ trích nguyên văn từ 4 bài đọc IELTS, chia theo 11 chủ đề và theo từng bài đọc.
+Trang học 309 từ và cụm từ trích nguyên văn từ 4 bài đọc IELTS, chia theo 11 chủ đề và theo từng bài đọc.
 
 - IPA, nghĩa tiếng Việt, câu đầy đủ trong bài và từ đồng nghĩa trong bộ từ
 - 7 chế độ: danh sách từ, flashcard (Nhớ/Chưa nhớ), trộn dạng bài, trắc nghiệm, điền nghĩa Việt, điền từ Anh, nghe và gõ
