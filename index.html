@@ -554,9 +554,11 @@ const MODES=[
   {id:"en",    name:"Điền từ Anh",    desc:"Nhìn nghĩa, gõ từ tiếng Anh", icon:"keyboard"},
   {id:"listen",name:"Nghe & gõ",      desc:"Nghe phát âm, gõ lại chính tả", icon:"headphones"},
 ];
-const modeById=id=>MODES.find(m=>m.id===id);
-const QUIZ=["mix","mc","vi","en","listen"];
-const QNAME={mc:"Trắc nghiệm",vi:"Điền nghĩa Việt",en:"Điền từ Anh",listen:"Nghe & gõ"};
+const CLOZE={id:"cloze",name:"Điền câu",desc:"Chọn từ đúng điền vào chỗ trống trong câu",icon:"quote"};
+const WRITING_IDS=["adv","social"];
+const modeById=id=>MODES.find(m=>m.id===id)||(id==="cloze"?CLOZE:undefined);
+const QUIZ=["mix","mc","vi","en","listen","cloze"];
+const QNAME={mc:"Trắc nghiệm",vi:"Điền nghĩa Việt",en:"Điền từ Anh",listen:"Nghe & gõ",cloze:"Điền câu"};
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -703,7 +705,7 @@ function parse(){
   if(p[0]==="settings"){ state.view="settings"; routeKey="settings"; window.scrollTo(0,0); return; }
   if(p[0]==="t"&&topicById(p[1])){
     state.topic=p[1];
-    if(p[2]&&modeById(p[2])){ state.view="practice"; state.mode=p[2]; store.last={topic:state.topic,mode:state.mode}; save(); }
+    if(p[2]&&modeById(p[2])&&(p[2]!=="cloze"||WRITING_IDS.includes(p[1]))){ state.view="practice"; state.mode=p[2]; store.last={topic:state.topic,mode:state.mode}; save(); }
     else state.view="topic";
   } else state.view="home";
   if(state.topic!==prevTopic) state.search="";
@@ -864,6 +866,7 @@ function renderTopic(){
   <div class="mgrid">${MODES.slice(0,2).map(x=>modeCard(x,t)).join("")}</div>
   <div class="sec"><span>Luyện tập</span></div>
   <div class="mgrid">${modeCard(MODES[2],t,true)}${MODES.slice(3).map(x=>modeCard(x,t)).join("")}</div>
+  ${WRITING_IDS.includes(t.id)?`<div class="sec"><span>Kiểm tra</span></div><div class="mgrid">${modeCard(CLOZE,t)}</div>`:""}
   <a class="optsum" href="#/settings">${ic("sliders")}<span>${settingsSummary(t)}</span><b>Đổi</b></a>`;
 }
 
@@ -1064,6 +1067,13 @@ function newQuiz(words){
 }
 const QT=()=>session.qt[session.i];
 const QD=()=>session.qd[session.i];
+function makeClozeOpts(w){
+  const t=topicById(w.topic), g=p=>p.split(" ")[0], sy=syns(w);
+  const cand=[...shuffle(t.words.filter(x=>x!==w&&!sy.includes(x)&&g(x.pos)===g(w.pos))),...shuffle(t.words.filter(x=>x!==w&&!sy.includes(x)))];
+  const out=[w];
+  for(const c of cand){ if(out.length>=4) break; if(!out.some(o=>o.en===c.en)) out.push(c); }
+  return shuffle(out);
+}
 function makeOpts(w){
   const t=topicById(w.topic), dir=QD(), disp=x=>dir==="en2vi"?viShow(x):x.en, g=p=>p.split(" ")[0];
   const bad=new Set([w,...syns(w)]);
@@ -1113,6 +1123,14 @@ function renderQuiz(){
     if(!s.answered) b+=`<div class="helpers">${s.hint?"":`<button class="btn ghost sm" id="hint">${ic("bulb")} Gợi ý chữ cái đầu</button>`}<button class="btn ghost sm" id="giveup">${ic("eye")} Xem đáp án</button></div>`;
     else b+=feedback(w,"en");
   }
+  if(qt==="cloze"){
+    if(!s.opts) s.opts=makeClozeOpts(w);
+    b+=`<div class="qlabel">Chọn từ hoặc cụm từ đúng để điền vào chỗ trống</div>
+      <div class="qex">${ctx(w,true)}</div>
+      <div class="opts">${s.opts.map((o,i)=>{ let c=""; if(s.answered){ if(o===w) c="right"; else if(o===s.picked) c="wrong"; }
+        return `<button class="opt ${c}" data-opt="${i}" ${s.answered?"disabled":""}><span class="k">${i+1}</span><span>${esc(o.en)}</span></button>`; }).join("")}</div>`;
+    if(s.answered) b+=feedback(w,"mc");
+  }
   if(qt==="listen"){
     b+=`<div class="qlabel" style="text-align:center">Nghe rồi gõ lại chính xác từ hoặc cụm từ</div>
       <div class="listen"><button class="play" id="play" aria-label="Nghe lại">${ic("vol")}</button>
@@ -1123,7 +1141,7 @@ function renderQuiz(){
     if(!s.answered) b+=`<div class="helpers">${s.showVi?"":`<button class="btn ghost sm" id="showvi">${ic("book")} Xem nghĩa</button>`}${s.hint?"":`<button class="btn ghost sm" id="hint">${ic("bulb")} Gợi ý</button>`}<button class="btn ghost sm" id="giveup">${ic("eye")} Xem đáp án</button></div>`;
     else b+=feedback(w,"listen");
   }
-  const kb=(qt==="mc"?"<kbd>1</kbd>–<kbd>4</kbd> chọn · ":"")+(qt==="listen"?"<kbd>↑</kbd> nghe lại · <kbd>↓</kbd> nghe chậm · ":"")+(selfMode&&s.revealed&&!s.answered?"<kbd>1</kbd> sai · <kbd>2</kbd> đúng · ":"")+`<kbd>Enter</kbd> ${s.answered?"câu tiếp":selfMode?"xem đáp án":"kiểm tra"} · <kbd>Esc</kbd> thoát`;
+  const kb=(qt==="mc"||qt==="cloze"?"<kbd>1</kbd>–<kbd>4</kbd> chọn · ":"")+(qt==="listen"?"<kbd>↑</kbd> nghe lại · <kbd>↓</kbd> nghe chậm · ":"")+(selfMode&&s.revealed&&!s.answered?"<kbd>1</kbd> sai · <kbd>2</kbd> đúng · ":"")+`<kbd>Enter</kbd> ${s.answered?"câu tiếp":selfMode?"xem đáp án":"kiểm tra"} · <kbd>Esc</kbd> thoát`;
   b+=`</div><div class="next"><span class="kbd">${kb}</span>
     ${s.answered?`<button class="btn primary" id="next">${s.i===s.words.length-1?"Xem kết quả":"Câu tiếp"} ${ic("arrowR")}</button>`:`<button class="btn ghost" id="skip">Bỏ qua ${ic("skip")}</button>`}</div></div>`;
   $("#view").innerHTML=b;
@@ -1179,7 +1197,7 @@ function submitTyped(){
 function pickOpt(i){
   const s=session; if(!s||s.answered||!s.opts||!s.opts[i]) return;
   const w=s.words[s.i]; s.picked=s.opts[i];
-  if(QD()==="en2vi"&&state.autoSpeak) speak(w.en);
+  if(QT()!=="cloze"&&QD()==="en2vi"&&state.autoSpeak) speak(w.en);
   finish(w,s.opts[i]===w?"right":"wrong");
 }
 function nextQ(){
@@ -1268,7 +1286,7 @@ document.addEventListener("keydown",e=>{
     if(qt==="listen"&&(e.key==="ArrowUp"||e.key==="ArrowDown")){ e.preventDefault(); speak(session.words[session.i].en,e.key==="ArrowDown"?SLOW():undefined); return; }
     if(session.revealed&&!session.answered&&(e.key==="1"||e.key==="2")){ finish(session.words[session.i],e.key==="2"?"right":"wrong"); return; }
     if(e.key==="Enter"){ e.preventDefault(); if(session.answered) nextQ(); else if(typing) submitTyped(); }
-    else if(qt==="mc"&&!typing&&/^[1-4]$/.test(e.key)) pickOpt(+e.key-1);
+    else if((qt==="mc"||qt==="cloze")&&!typing&&/^[1-4]$/.test(e.key)) pickOpt(+e.key-1);
   }
 });
 let lastNonSettings="#/";
