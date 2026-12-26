@@ -1,6 +1,6 @@
 // Bộ nhớ đệm để trang mở được khi không có mạng.
 // Trang chính luôn thử lấy bản mới từ mạng trước, mất mạng mới dùng bản đã lưu.
-const CACHE = "tu-vung-ielts-v10";
+const CACHE = "tu-vung-ielts-v11";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
