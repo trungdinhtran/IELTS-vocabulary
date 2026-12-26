@@ -1,6 +1,6 @@
 # Từ vựng IELTS Reading
 
-Trang học 535 từ và cụm từ: 387 từ trích từ 5 bài đọc IELTS, cùng 148 cụm từ cho 2 chủ đề Writing Task 2 (Quảng cáo, Mạng xã hội). Chia theo 13 chủ đề và theo từng bài đọc.
+Trang học 560 từ và cụm từ: 412 từ trích từ 5 bài đọc IELTS, cùng 148 cụm từ cho 2 chủ đề Writing Task 2 (Quảng cáo, Mạng xã hội). Chia theo 13 chủ đề và theo từng bài đọc.
 
 - IPA, nghĩa tiếng Việt, câu đầy đủ trong bài và từ đồng nghĩa trong bộ từ
 - 7 chế độ: danh sách từ, flashcard (Nhớ/Chưa nhớ), trộn dạng bài, trắc nghiệm, điền nghĩa Việt, điền từ Anh, nghe và gõ
